@@ -173,6 +173,12 @@
   .menuPanel.hidden { display:none; }
   .menuKutu { width:min(88vw,340px); background:var(--w); height:100%; overflow-y:auto; padding:16px; }
   .menuSatir { border-bottom:1px solid #e6eee9; padding:10px 0; }
+  .menuBolum { border-bottom:1px solid #e6eee9; padding:12px 0; }
+  .menuBaslik { font-weight:bold; color:inherit; margin-bottom:8px; font-size:15px; }
+  .menuNot { font-size:12px; opacity:.7; margin-bottom:6px; }
+  .temaSecim { display:flex; gap:8px; }
+  .temaSecim button { flex:1 1 0; min-width:0; margin:0; }
+  .menuBolum button { margin:0 6px 0 0; }
   .menuSatir .btn, .menuSatir button { margin-right:6px; margin-top:6px; }
   td.wrap { white-space:normal; min-width:200px; text-align:left; }
   .filtreler { flex-wrap:wrap; }
@@ -547,14 +553,28 @@
 </div>
 <div id="menu" class="menuPanel hidden">
   <div class="menuKutu">
-    <details class="kapali" style="margin-bottom:12px"><summary>Görünüm: <span id="temaOzet"></span></summary>
-    <div class="chips" style="gap:8px;margin-top:6px"><button class="ghost" data-tema="auto">Telefona göre</button><button class="ghost" data-tema="dark">Gece</button><button class="ghost" data-tema="light">Gündüz</button></div></details>
-    <div class="toolbar" style="justify-content:space-between"><b style="color:var(--g)">Bağlantılar</b><button class="ghost" id="menuKapat">Kapat</button></div>
-    <div id="menuListe"></div>
-    <div class="menuSatir" style="margin-top:12px"><b>Sıralı Birikim</b><div><button id="birikimAcBtn">Birikimi aç</button></div></div>
-    <div class="menuSatir" style="margin-top:12px"><b>Arka plan bildirimleri</b><div><button id="pushAcBtn">Bildirimleri aç</button></div></div>
-    <div class="menuSatir" style="margin-top:12px"><b>Yazı Tura</b><div><button id="yaziTuraAcBtn">Parayı at</button></div></div>
-    <div class="menuSatir" style="margin-top:12px"><b>Çark</b><div><button id="carkAc">Çarka git</button></div></div>
+    <div class="toolbar" style="justify-content:space-between;margin-bottom:4px"><b style="font-size:17px">Menü</b><button class="ghost" id="menuKapat">Kapat</button></div>
+    <div class="menuBolum">
+      <div class="menuBaslik">Görünüm</div>
+      <div class="menuNot" id="temaOzet"></div>
+      <div class="temaSecim"><button class="ghost" data-tema="auto">Telefona göre</button><button class="ghost" data-tema="dark">Gece</button><button class="ghost" data-tema="light">Gündüz</button></div>
+    </div>
+    <div class="menuBolum">
+      <div class="menuBaslik">Bağlantılar</div>
+      <div id="menuListe"></div>
+    </div>
+    <div class="menuBolum">
+      <div class="menuBaslik">Sıralı Birikim</div>
+      <button id="birikimAcBtn">Birikimi aç</button>
+    </div>
+    <div class="menuBolum">
+      <div class="menuBaslik">Yazı Tura</div>
+      <button id="yaziTuraAcBtn">Parayı at</button>
+    </div>
+    <div class="menuBolum" style="border-bottom:none">
+      <div class="menuBaslik">Çark</div>
+      <button id="carkAc">Çarka git</button>
+    </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -1115,14 +1135,17 @@ async function pdfSatirKonum(file){
   const satirlar = [];
   for (let s=1; s<=pdf.numPages; s++){
     const sayfa = await (await pdf.getPage(s)).getTextContent();
-    const gruplar = {};
-    sayfa.items.forEach(it=>{
-      if (!it.str || !it.str.trim()) return;
-      const y = Math.round(it.transform[5]/3)*3;
-      (gruplar[y] = gruplar[y] || []).push({x0: it.transform[4], x1: it.transform[4] + (it.width || 0), t: it.str.trim()});
+    // Satırları y konumuna göre yakınlıkla grupla (yuvarlama, aynı satırdaki hücreleri ayırabiliyordu)
+    const ham = sayfa.items.filter(it=>it.str && it.str.trim()).map(it=>({y: it.transform[5], x0: it.transform[4], x1: it.transform[4] + (it.width || 0), t: it.str.trim()}));
+    ham.sort((a,b)=>b.y-a.y);
+    const gruplar = [];
+    ham.forEach(it=>{
+      const son = gruplar[gruplar.length-1];
+      if (son && Math.abs(son.y - it.y) <= 3) son.items.push(it);
+      else gruplar.push({y: it.y, items: [it]});
     });
-    Object.keys(gruplar).map(Number).sort((a,b)=>b-a).forEach(y=>{
-      const items = gruplar[y].sort((a,b)=>a.x0-b.x0);
+    gruplar.forEach(g=>{
+      const items = g.items.sort((a,b)=>a.x0-b.x0);
       const hucreler = [];
       items.forEach(it=>{
         const son = hucreler[hucreler.length-1];
@@ -2915,7 +2938,7 @@ kaydet = function(){
 };
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 setTimeout(pushSync, 10000);
-document.getElementById("pushAcBtn").onclick = ()=>{ document.getElementById("menu").classList.add("hidden"); pushAc(); };
+
 
 function carkAc(){
   const k = aktifHaftaKey();

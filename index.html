@@ -92,6 +92,65 @@
   .hava-ust { font-size:15px; } .hava-ust b { font-size:26px; color:var(--g); margin-right:6px; }
   .hava-detay { font-size:14px; margin-top:4px; }
   .row .ghost { margin-left:6px; }
+  /* Kalibrasyon */
+  .kalModSec button.on, #kalListe button.on { background:var(--g); color:#fff; }
+  .kalListeKutu { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px; }
+  .kalUyari { background:#fde2e0; color:#b3261e; font-weight:700; padding:10px; border-radius:10px; margin-bottom:10px; text-align:center; }
+  .kalSahneWrap { position:relative; height:300px; border-radius:14px; overflow:hidden; background:#11141a; margin-bottom:8px; }
+  @media (min-width:700px) { .kalSahneWrap { height:420px; } }
+  .kalSahneWrap canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+  .kalYuk { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; color:#9aa3ab; font-size:14px; }
+  .kalDurum { font-weight:600; text-align:center; min-height:22px; margin:8px 0 4px; }
+  .kalProgress { height:8px; background:#e4e9e5; border-radius:6px; overflow:hidden; margin:0 0 10px; }
+  #kalProgBar { height:100%; width:0%; background:linear-gradient(90deg,#2e8b57,#7fd39a); }
+  .kalChipGrid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .kalKolon { display:flex; flex-direction:column; gap:6px; }
+  .kalKolon > b { font-size:13px; }
+  .kalChipSatir { display:flex; gap:4px; }
+  .kalChipSatir .kalChip { flex:1; min-width:0; }
+  .kalOk { padding:4px 8px; font-size:11px; }
+  .kalChip { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; font-size:13px; }
+  .kalChip small { opacity:.75; font-size:11px; }
+  .kalChip.on { background:var(--g); color:#fff; }
+  .kalPanelKart { background:rgba(127,127,127,.08); border-radius:12px; padding:10px; margin:10px 0; }
+  .kalPanelBaslik { display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .kalSatir { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; margin-bottom:8px; }
+  .kalSatir label, .kalPanelKart label { display:flex; flex-direction:column; gap:4px; font-size:13px; }
+  .kalDozGrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+  .kalDozKart { background:rgba(127,127,127,.08); border-radius:12px; padding:10px; }
+  .kalDozKart > b { display:block; margin-bottom:6px; }
+  .kalDozKart .kalSatir { flex-direction:column; align-items:stretch; }
+  .kalDozKart button { width:100%; }
+  .kalDozKart.kapali .kalDozDetay { display:none; }
+  .kalDozKart.secili { outline:2px solid var(--g); }
+  .kalDozBaslik { width:100%; display:flex; justify-content:space-between; align-items:baseline; gap:6px; margin-bottom:6px; text-align:left; }
+  .kalBardakBolum { margin:12px 0; }
+  .kalBardakGrid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:6px; }
+  @media (min-width:700px) { .kalBardakGrid { grid-template-columns:repeat(4,1fr); } }
+  .kalBardakKart { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .kalBardakKart select { width:100%; }
+  .kalCup { position:relative; width:90px; height:78px; display:flex; align-items:center; justify-content:center; background:linear-gradient(#ffffff,#e8dccb); border:2px solid #b8a68a; border-radius:6px 6px 26px 26px; box-shadow:inset 0 -16px 0 #6b4a2b; }
+  .kalCup input { width:56px; text-align:center; font-weight:700; }
+  .kalCup span { position:absolute; bottom:4px; right:10px; font-size:12px; color:#333; }
+  .kalOlcSayac { font-variant-numeric:tabular-nums; font-weight:700; min-width:56px; text-align:center; padding-bottom:10px; }
+  .kalKontrol { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+  .kalKontrol label { display:flex; flex-direction:column; gap:4px; font-size:14px; }
+  .kalOgutucu { position:relative; width:200px; margin:0 auto; }
+  .kalHuni { width:0; height:0; border-left:70px solid transparent; border-right:70px solid transparent; border-bottom:80px solid rgba(200,210,220,.55); margin:0 auto; }
+  .kalGovdeD { width:150px; height:120px; margin:-4px auto 0; border-radius:18px; background:linear-gradient(90deg,#4a535b,#9ba5ad 50%,#4a535b); box-shadow:0 12px 20px rgba(0,0,0,.35); position:relative; overflow:hidden; }
+  .kalDisk { position:absolute; left:50%; top:50%; width:90px; height:90px; margin:-45px 0 0 -45px; border-radius:50%; background:repeating-conic-gradient(#2b2f33 0 12deg,#8e979f 12deg 24deg); border:6px solid #2b2f33; }
+  .kalCikis { width:40px; height:40px; margin:6px auto 0; background:#5a4a33; border-radius:0 0 12px 12px; }
+  .kalOgutucu.efekt-donme .kalDisk { animation:kalDon 1.2s linear infinite; }
+  .kalOgutucu.efekt-titre { animation:kalTitre .15s linear infinite; }
+  .kalOgutucu.efekt-nabiz { animation:kalNabiz 1.4s ease-in-out infinite; }
+  .kalOgutucu.ogutuyor .kalDisk { animation:kalDon .35s linear infinite; }
+  .kalOgutucu.ogutuyor { animation:kalTitre .12s linear infinite; }
+  @keyframes kalDon { to { transform:rotate(360deg); } }
+  @keyframes kalTitre { 0%{transform:translate(0,0)} 25%{transform:translate(1px,-1px)} 50%{transform:translate(-1px,1px)} 75%{transform:translate(1px,1px)} 100%{transform:translate(0,0)} }
+  @keyframes kalNabiz { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+  .kalOgSatir { display:flex; gap:8px; align-items:center; margin:8px 0; }
+  .kalOgSatir button { flex:1; }
+  .kalOgSatir input { width:70px; }
 </style>
 <style>
   :root[data-theme="dark"] { color-scheme:dark; --g:#ffffff; --g2:#1f7a4a; --gl:#0b2417; --w:#133a27; --t:#ffffff; --r:#ff9a90; --y:#ffd27a; --mor:#d7beff; }
@@ -206,6 +265,7 @@
   <button data-tab="giris">Vardiya Takip</button>
   <button data-tab="skt">Teşhir SKT</button>
   <button data-tab="jimbo">Espresso Makineleri</button>
+  <button data-tab="kalibrasyon">Kalibrasyon</button>
   <button data-tab="depo">Depo</button>
   <button data-tab="toptan">Toptancılar</button>
   <button data-tab="maliyet">Maliyet</button>
@@ -380,6 +440,16 @@
   </section>
 
   <!-- DEPO -->
+  <section id="tab-kalibrasyon" class="hidden">
+    <div class="card">
+      <h2>Kalibrasyon</h2>
+      <div class="chips kalModSec"><button class="ghost" data-kmod="espresso">Espresso Makinesi</button><button class="ghost" data-kmod="degirmen">Değirmen</button></div>
+      <div class="muted" style="margin-top:6px">Kayıtlı Makineler</div>
+      <div class="kalListeKutu" id="kalListe"></div>
+      <div class="toolbar"><input class="field" id="kalYeniAd" placeholder="Yeni makine / değirmen adı" style="flex:1"><button id="kalEkle">+ Ekle</button></div>
+    </div>
+    <div class="card" id="kalIcerik"></div>
+  </section>
   <section id="tab-depo" class="hidden">
     <div class="card">
       <h2>Depo Takip</h2>
@@ -2004,6 +2074,7 @@ function showTab(name){
   document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
   document.getElementById("tab-"+name).classList.remove("hidden");
   renderAll();
+  if (name === "kalibrasyon") kalRender();
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
@@ -2795,6 +2866,858 @@ function carkAc(){
   ov.onclick = e=>{ if (e.target === ov) ov.classList.add("hidden"); };
 }
 document.getElementById("carkAc").onclick = ()=>{ document.getElementById("menu").classList.add("hidden"); carkAc(); };
+
+// ---- Kalibrasyon ----
+db.kalibrasyon = db.kalibrasyon || {espresso:[], degirmen:[]};
+
+// Makine: 2 grup x 5 tuş. Ortadaki tuşlar (2 ve 7) süresiz akış, süre ayarı yok.
+const KAL_TUS_AD = ["Tek","Çift","Süresiz Akış","Durula","Buhar","Tek","Çift","Süresiz Akış","Sıcak Su","Buhar"];
+const KAL_SURESIZ = [2,7];
+const KAL_BUHAR = [4,9];
+const KAL_SU = [3,8];
+const KAL_EFEKT = {yok:"Yok", donme:"Dönme", titre:"Titreme", nabiz:"Nabız"};
+let kalMod = "espresso";
+let kalSecId = {espresso:null, degirmen:null};
+let kalSecTus = null;
+let kalDozSecili = "double";
+let kalSayac = null, kalTusTimer = null, kalOlc = null;
+let kalThreeDurum = window.THREE ? 2 : 0; // 0 yok, 1 yükleniyor, 2 hazır, 3 hata
+const kalThreeBekle = [];
+
+function kalListe(){ return db.kalibrasyon[kalMod]; }
+function kalSec(){ return kalListe().find(p=>p.id===kalSecId[kalMod]) || null; }
+function kalSurekliMi(i){ return KAL_SURESIZ.includes(i); }
+function kalEtiket(p,i){ return (i<5 ? "Sol" : "Sağ") + " · " + p.tuslar[i].ad; }
+function kalTusVarsayilan(){ return KAL_TUS_AD.map(ad=>({ad, sure:0, cikti:0, aciklama:""})); }
+function kalBardaklarVarsayilan(){ return [{tus:0,gr:0},{tus:1,gr:0},{tus:5,gr:0},{tus:6,gr:0}]; }
+function kalProfilGuncelle(p){
+  if (!Array.isArray(p.tuslar) || p.tuslar.length !== 10) p.tuslar = kalTusVarsayilan();
+  if (!p.portafiltre || typeof p.portafiltre !== "object"){ const n = Number(p.portafiltre) || 18; p.portafiltre = {sol:n, sag:n}; }
+  delete p.bardak;
+  if (!Array.isArray(p.bardaklar) || p.bardaklar.length !== 4) p.bardaklar = kalBardaklarVarsayilan();
+}
+function kalYeni(ad){
+  const id = uid();
+  if (kalMod==="espresso") return {id, ad, bakimAd:"", notlar:"", portafiltre:{sol:18, sag:18}, tuslar: kalTusVarsayilan(), bardaklar: kalBardaklarVarsayilan()};
+  return {id, ad, bakimAd:"", notlar:"", efekt:"donme", incelik:"", singleGr:9, singleSn:0, doubleGr:18, doubleSn:0};
+}
+function kalBakimGeldi(p){
+  if (!p || !p.bakimAd) return false;
+  const b = db.bakim.find(x=>x.ad===p.bakimAd); if (!b) return false;
+  return bakimDurum(b).gun <= 0;
+}
+function kalAyarlarHtml(p, ekstra){
+  const bakimOpts = '<option value="">Bakım bağlantısı yok</option>' + db.bakim.map(b=>`<option ${b.ad===p.bakimAd?"selected":""} value="${esc(b.ad)}">${esc(b.ad)}</option>`).join("");
+  return `<details class="kapali"><summary>Ayarlar</summary>
+    ${ekstra||""}
+    <label class="muted">Bakım bağlantısı</label><select class="field" data-k="bakimAd">${bakimOpts}</select>
+  </details>
+  <details class="kapali"><summary>Notlar</summary><textarea class="field" data-k="notlar" rows="4">${esc(p.notlar||"")}</textarea></details>`;
+}
+// Liste sıralaması (sadece görünüm): sol ve sağ grup iki ayrı sütunda
+function kalGosterim(p){
+  if (!Array.isArray(p.gosterim) || p.gosterim.length !== 10 || new Set(p.gosterim).size !== 10) p.gosterim = [0,1,2,3,4,5,6,7,8,9];
+  return p.gosterim;
+}
+function kalKolonlarHtml(p){
+  const gos = kalGosterim(p);
+  const kolon = (baslik, liste) => `<div class="kalKolon"><b>${baslik}</b>${liste.map(i=>kalChipHtml(p,i)).join("")}</div>`;
+  return kolon("Sol grup", gos.filter(i=>i<5)) + kolon("Sağ grup", gos.filter(i=>i>=5));
+}
+function kalSira(i, yon){
+  const p = kalSec(); if (!p) return;
+  const gos = kalGosterim(p);
+  const grup = i < 5 ? 0 : 1;
+  const konumlar = gos.map((v,k)=>[v,k]).filter(([v])=>(v<5?0:1)===grup).map(([,k])=>k);
+  const sirada = konumlar.indexOf(gos.indexOf(i));
+  const hedef = konumlar[sirada + yon];
+  if (hedef === undefined) return;
+  [gos[gos.indexOf(i)], gos[hedef]] = [gos[hedef], gos[gos.indexOf(i)]];
+  kaydet();
+  kalChipsYenile();
+}
+function kalChipHtml(p,i){
+  const t = p.tuslar[i];
+  const alt = kalSurekliMi(i) ? "süresiz" : (t.sure ? t.sure + " sn" : "süre yok");
+  return `<div class="kalChipSatir"><button class="ghost kalChip ${i===kalSecTus?"on":""}" data-tus="${i}"><span>${esc(t.ad)}</span><small>${alt}</small></button><button class="ghost kalOk" data-yukari="${i}" title="Yukarı">▲</button><button class="ghost kalOk" data-asagi="${i}" title="Aşağı">▼</button></div>`;
+}
+function kalEspressoHtml(p){
+  const pf = p.portafiltre;
+  const ayar = `<div class="kalSatir">
+      <label style="flex:1">Sol portafiltre (g kahve)<input class="field" type="number" step="0.1" data-k="portaSol" value="${pf.sol||""}"></label>
+      <label style="flex:1">Sağ portafiltre (g kahve)<input class="field" type="number" step="0.1" data-k="portaSag" value="${pf.sag||""}"></label>
+    </div>`;
+  return `<div class="kalSahneWrap" id="kalSahneWrap"><div class="kalYuk" id="kalYuk">3D görünüm yükleniyor…</div></div>
+    <div style="text-align:center"><button class="ghost" id="kalKamera">Kamera sıfırla</button></div>
+    <div class="kalDurum" id="kalDurum">Bir tuşa dokunun ya da aşağıdan seçin</div>
+    <div class="kalProgress"><div id="kalProgBar"></div></div>
+    <div class="kalChipGrid">${kalKolonlarHtml(p)}</div>
+    <div id="kalTusPanel"></div>
+    ${kalBardaklarHtml(p)}
+    ${kalAyarlarHtml(p, ayar)}`;
+}
+function kalDegirmenHtml(p){
+  return `<div class="kalSahneWrap" id="kalSahneWrap"><div class="kalYuk" id="kalYuk">3D değirmen yükleniyor…</div></div>
+    <div style="text-align:center"><button class="ghost" id="kalKamera">Kamera sıfırla</button></div>
+    <div class="kalDurum" id="kalDurum">Ekrandaki SINGLE / DOUBLE'a dokunun ya da aşağıdan başlatın</div>
+    <div class="kalProgress"><div id="kalProgBar"></div></div>
+    <div class="kalDozGrid">${kalDozKartHtml(p,"single","SINGLE")}${kalDozKartHtml(p,"double","DOUBLE")}</div>
+    <div class="kalKontrol">
+      <label>İncelik ayarı <input class="field" data-k="incelik" value="${esc(p.incelik||"")}" placeholder="örn: 12.1 ya da 13.30"></label>
+    </div>
+    ${kalAyarlarHtml(p, "")}`;
+}
+function kalDozKartHtml(p,tip,ad){
+  const secili = kalDozSecili === tip;
+  const gr = p[tip+"Gr"] ?? "", sn = p[tip+"Sn"] ?? "";
+  return `<div class="kalDozKart ${secili?"secili":"kapali"}" data-dozkart="${tip}">
+    <button class="kalDozBaslik ghost" data-dozsec="${tip}"><b>${ad}</b><small>${gr||"—"} g · ${sn||"—"} sn</small></button>
+    <div class="kalDozDetay">
+      <div class="kalSatir">
+        <label style="flex:1">Doz (g)<input class="field" type="number" step="0.1" data-k="${tip}Gr" value="${gr}"></label>
+        <label style="flex:1">Öğütme süresi (sn)<input class="field" type="number" step="0.1" data-k="${tip}Sn" value="${sn}"></label>
+      </div>
+      <button class="ghost" data-doz="${tip}">▶ ${ad} öğüt</button>
+    </div>
+  </div>`;
+}
+// Değirmen ekranındaki doz ayarlarını DOM'dan oku
+function kalDozAyar(){
+  const v = k => Number(document.querySelector(`#kalIcerik [data-k="${k}"]`)?.value) || 0;
+  return {single:{gr:v("singleGr"), sn:v("singleSn")}, double:{gr:v("doubleGr"), sn:v("doubleSn")}};
+}
+function kalDegirmenKur(){
+  if (!document.getElementById("kalSahneWrap")) return;
+  if (kalThreeDurum === 3) return kalThreeYukHata();
+  kalThreeHazir(()=>{
+    const w = document.getElementById("kalSahneWrap"); if (!w) return;
+    try {
+      KAL3G.yerlestir(w, kalDozSec);
+      const y = document.getElementById("kalYuk"); if (y) y.remove();
+      KAL3G.ayarla(kalDozAyar());
+      KAL3G.secim(kalDozSecili);
+    } catch (err) {
+      kalThreeDurum = 3; kalThreeYukHata();
+    }
+  });
+}
+// SINGLE / DOUBLE başlat: süre kadar öğütür (3D ekran ve düğmeler aynı işi yapar)
+function kalDozBaslat(tip){
+  const p = kalSec(); if (!p) return toast("Önce bir değirmen seçin");
+  const ad = tip === "single" ? "SINGLE" : "DOUBLE";
+  const ayar = kalDozAyar()[tip];
+  if (!ayar.sn) return kalDurum(ad + " için öğütme süresini girin");
+  if (KAL3G.aktif()) return kalDurum("Öğütme sürüyor, bitmesini bekleyin");
+  KAL3G.ogut(tip, ayar.sn);
+  kalProgBaslat(ayar.sn);
+  kalDurum(ad + " öğütülüyor · " + (ayar.gr ? ayar.gr + " g · " : "") + ayar.sn + " sn");
+  clearTimeout(kalTusTimer);
+  kalTusTimer = setTimeout(()=>{
+    KAL3G.durdur();
+    kalDurum(ad + " tamamlandı" + (ayar.gr ? " · " + ayar.gr + " g" : ""));
+  }, ayar.sn * 1000);
+}
+// Tek bir dozu seç: seçili kart açılır, 3D ekranda beyaz olur
+function kalDozSec(tip){
+  kalDozSecili = tip;
+  document.querySelectorAll("[data-dozkart]").forEach(k=>{ const on = k.dataset.dozkart === tip; k.classList.toggle("secili", on); k.classList.toggle("kapali", !on); });
+  KAL3G.secim(tip);
+}
+// Doz ayarı değişince 3D ekranı anında güncelle
+function kalAyarDegisti(e){
+  const k = e.target.dataset ? e.target.dataset.k : null;
+  if (!k) return;
+  if (["singleGr","singleSn","doubleGr","doubleSn"].includes(k)) KAL3G.ayarla(kalDozAyar());
+}
+function kalBardaklarHtml(p){
+  const opts = sec => p.tuslar.map((t,i)=> kalSurekliMi(i) ? "" : `<option value="${i}" ${i===sec?"selected":""}>${i<5?"Sol":"Sağ"} · ${esc(t.ad)}</option>`).join("");
+  return `<div class="kalBardakBolum"><b>Bardaklar (çıktı)</b>
+    <div class="kalBardakGrid">${p.bardaklar.map((b,k)=>`<div class="kalBardakKart">
+      <div class="kalCup"><input type="number" step="0.1" data-bk-gr="${k}" value="${b.gr||""}"><span>g</span></div>
+      <select class="field" data-bk-tus="${k}">${opts(b.tus)}</select>
+    </div>`).join("")}</div></div>`;
+}
+// Tuşa basınca bu tuşa bağlı bardağın çıktısını göster
+function kalBardakNot(p,i){
+  const k = (p.bardaklar||[]).findIndex(b=>b.tus===i);
+  return k < 0 || !p.bardaklar[k].gr ? "" : " · bardak: " + p.bardaklar[k].gr + " g";
+}
+function kalPanelHtml(p,i){
+  const t = p.tuslar[i];
+  const baslik = `<div class="kalPanelBaslik"><b>${esc(kalEtiket(p,i))}</b><span class="muted">${kalSurekliMi(i) ? "süresiz akış" : (t.sure ? "kayıtlı: " + t.sure + " sn" : "süre kaydedilmedi")}</span></div>`;
+  if (kalSurekliMi(i)) return `<div class="kalPanelKart">${baslik}<div class="muted">Bu tuş süre sınırsız çalışır; tekrar basınca durur. Süre ayarı gerekmez.</div></div>`;
+  const olcuda = kalOlc && kalOlc.i === i;
+  return `<div class="kalPanelKart">${baslik}
+    <label>Tuş adı<input class="field" data-tk="ad" value="${esc(t.ad)}"></label>
+    <div class="kalSatir">
+      <label style="flex:1">Akış süresi (sn)<input class="field" type="number" step="0.1" data-tk="sure" value="${t.sure||""}"></label>
+      <button class="ghost" id="kalOlcBtn">${olcuda ? "⏹ Durdur ve yaz" : "⏱ Ölç"}</button>
+      <span class="kalOlcSayac" id="kalOlcSayac">${olcuda ? ((Date.now()-kalOlc.t0)/1000).toFixed(1) : "0.0"}</span>
+    </div>
+    <div class="kalSatir">
+      <label style="flex:2">Açıklama<input class="field" data-tk="aciklama" value="${esc(t.aciklama||"")}"></label>
+    </div>
+    <div class="toolbar"><button id="kalTusKaydet">Bu tuşu kaydet</button></div>
+  </div>`;
+}
+function kalPanelYenile(){
+  const el = document.getElementById("kalTusPanel"); if (!el) return;
+  const p = kalSec();
+  if (!p || kalSecTus == null){ el.innerHTML = ""; return; }
+  el.innerHTML = kalPanelHtml(p, kalSecTus);
+  document.querySelectorAll(".kalChip").forEach(c=>c.classList.toggle("on", +c.dataset.tus === kalSecTus));
+}
+function kalChipsYenile(){
+  const g = document.querySelector(".kalChipGrid"), p = kalSec();
+  if (g && p) g.innerHTML = kalKolonlarHtml(p);
+}
+function kalDurum(metin){ const el = document.getElementById("kalDurum"); if (el) el.textContent = metin; }
+function kalProgBaslat(sn){
+  const bar = document.getElementById("kalProgBar"); if (!bar) return;
+  bar.style.transition = "none"; bar.style.width = "0%"; void bar.offsetWidth;
+  if (!sn) return;
+  bar.style.transition = "width " + sn + "s linear"; bar.style.width = "100%";
+}
+function kalRender(){
+  const host = document.getElementById("kalIcerik"); if (!host) return;
+  document.querySelectorAll("[data-kmod]").forEach(b=>b.classList.toggle("on", b.dataset.kmod===kalMod));
+  const liste = kalListe();
+  document.getElementById("kalListe").innerHTML = liste.length
+    ? liste.map(p=>`<button class="ghost ${p.id===kalSecId[kalMod]?"on":""}" data-kpick="${esc(p.id)}">${esc(p.ad)}</button>`).join("")
+    : '<div class="muted">Henüz kayıtlı makine yok.</div>';
+  const p = kalSec();
+  if (!p){ kalOlcIptal(); host.innerHTML = '<div class="muted">Yukarıdan yeni bir makine ekleyin ya da kayıtlılardan birini seçin.</div>'; return; }
+  if (kalMod==="espresso") kalProfilGuncelle(p);
+  const uyari = kalBakimGeldi(p) ? '<div class="kalUyari">Bu makinenin bakımı geldi</div>' : "";
+  host.innerHTML = `<h2 style="margin:0 0 8px">${esc(p.ad)}</h2>` + uyari +
+    (kalMod==="espresso" ? kalEspressoHtml(p) : kalDegirmenHtml(p)) +
+    `<div class="toolbar" style="margin-top:10px"><button id="kalKaydet">Kaydet</button><button class="ghost" id="kalSil">Makineyi sil</button></div>`;
+  if (kalMod==="espresso"){ kalSahneKur(); kalPanelYenile(); } else kalDegirmenKur();
+}
+// Makine geneli ayarları (portafiltre, bakım, notlar) - alttaki Kaydet
+function kalTopla(){
+  const p = kalSec(); if (!p) return;
+  const host = document.getElementById("kalIcerik");
+  const q = k => { const el = host.querySelector(`[data-k="${k}"]`); return el ? el.value : ""; };
+  if (kalMod==="espresso"){
+    p.portafiltre = {sol: Number(q("portaSol")) || 0, sag: Number(q("portaSag")) || 0};
+    p.bardaklar = p.bardaklar.map((b,k)=>({
+      tus: Number(document.querySelector(`[data-bk-tus="${k}"]`)?.value) || 0,
+      gr: Number(document.querySelector(`[data-bk-gr="${k}"]`)?.value) || 0
+    }));
+  } else {
+    p.incelik = q("incelik").trim();
+    p.singleGr = Number(q("singleGr")) || 0;
+    p.singleSn = Number(q("singleSn")) || 0;
+    p.doubleGr = Number(q("doubleGr")) || 0;
+    p.doubleSn = Number(q("doubleSn")) || 0;
+  }
+  p.bakimAd = q("bakimAd");
+  p.notlar = q("notlar");
+  kaydet();
+}
+// Tek tuşun ayarını kaydet
+function kalTusKaydetOku(){
+  const p = kalSec(), i = kalSecTus; if (!p || i == null || kalSurekliMi(i)) return;
+  const q = k => { const el = document.querySelector(`#kalTusPanel [data-tk="${k}"]`); return el ? el.value : ""; };
+  const ad = q("ad").trim() || p.tuslar[i].ad;
+  p.tuslar[i] = {ad, sure: Number(q("sure")) || 0, cikti: p.tuslar[i].cikti || 0, aciklama: q("aciklama").trim()};
+  kaydet();
+  toast("Tuş kaydedildi");
+  kalChipsYenile();
+  kalPanelYenile();
+}
+// Tuşa basınca: panel açılır, 3D animasyon çalışır, kayıtlı süre kadar akış gösterilir
+function kalTusSec(i){
+  if (kalOlc && kalOlc.i !== i) kalOlcIptal();
+  kalSecTus = i;
+  kalPanelYenile();
+}
+function kalTusTiklandi(i){
+  const p = kalSec(); if (!p) return toast("Önce bir makine seçin");
+  if (kalOlc && kalOlc.i === i) return kalOlcDur();
+  KAL3D.bas(i);
+  kalTusSec(i);
+  const side = i < 5 ? "sol" : "sag";
+  const t = p.tuslar[i];
+  if (kalSurekliMi(i)){
+    if (KAL3D.akisAktif(side)){ KAL3D.akisDurdur(side); clearTimeout(kalTusTimer); kalProgBaslat(0); kalDurum(kalEtiket(p,i) + " · akış kapatıldı"); }
+    else { KAL3D.akisBaslat(side, 0, "kahve"); kalDurum(kalEtiket(p,i) + " · süresiz akış açık (tekrar basınca kapanır)"); }
+    return;
+  }
+  if (!t.sure){ kalDurum(kalEtiket(p,i) + " · süre kaydedilmemiş, aşağıdan süreyi girip kaydedin" + kalBardakNot(p,i)); return; }
+  const tip = KAL_BUHAR.includes(i) ? "buhar" : (KAL_SU.includes(i) ? "su" : "kahve");
+  KAL3D.akisBaslat(side, t.sure, tip);
+  kalProgBaslat(t.sure);
+  kalDurum(kalEtiket(p,i) + " · " + t.sure + " sn akış (kayıtlı süre)" + kalBardakNot(p,i));
+  clearTimeout(kalTusTimer);
+  kalTusTimer = setTimeout(()=>kalDurum(kalEtiket(p,i) + " · bitti (" + t.sure + " sn)"), t.sure*1000);
+}
+// Süre ölçümü: Ölç'e basınca kronometre başlar, tekrar basınca süre kutuya yazılır
+function kalOlcIptal(){
+  if (!kalOlc) return;
+  clearInterval(kalOlc.timer); kalOlc = null;
+  const b = document.getElementById("kalOlcBtn"); if (b) b.textContent = "⏱ Ölç";
+}
+function kalOlcBas(){
+  const p = kalSec(); if (!p || kalSecTus == null) return;
+  const i = kalSecTus;
+  kalOlc = {i, t0: Date.now(), timer: null};
+  kalOlc.timer = setInterval(()=>{ const el = document.getElementById("kalOlcSayac"); if (el && kalOlc) el.textContent = ((Date.now()-kalOlc.t0)/1000).toFixed(1); }, 100);
+  const b = document.getElementById("kalOlcBtn"); if (b) b.textContent = "⏹ Durdur ve yaz";
+  kalDurum(kalEtiket(p,i) + " · ölçülüyor… (aynı tuşa ya da Durdur'a basınca yazılır)");
+}
+function kalOlcDur(){
+  if (!kalOlc) return;
+  const p = kalSec(), i = kalOlc.i, sn = (Date.now()-kalOlc.t0)/1000;
+  kalOlcIptal();
+  const inp = document.querySelector('#kalTusPanel [data-tk="sure"]'); if (inp) inp.value = sn.toFixed(1);
+  const sayac = document.getElementById("kalOlcSayac"); if (sayac) sayac.textContent = sn.toFixed(1);
+  if (p) kalDurum(kalEtiket(p,i) + " · ölçüm: " + sn.toFixed(1) + " sn (kaydetmeyi unutmayın)");
+}
+
+// 3D sahne: Three.js sadece ilk espresso açılışında yüklenir
+function kalThreeHazir(cb){
+  if (kalThreeDurum === 2) return cb();
+  if (kalThreeDurum === 3) return;
+  kalThreeBekle.push(cb);
+  if (kalThreeDurum === 1) return;
+  kalThreeDurum = 1;
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  s.onload = ()=>{ kalThreeDurum = 2; kalThreeBekle.splice(0).forEach(f=>f()); };
+  s.onerror = ()=>{ kalThreeDurum = 3; kalThreeYukHata(); };
+  document.head.appendChild(s);
+}
+function kalThreeYukHata(){
+  const y = document.getElementById("kalYuk");
+  if (y) y.textContent = "3D görünüm yüklenemedi (internet bağlantısı?). Tuşları aşağıdaki listeden kullanabilirsiniz.";
+}
+function kalSahneKur(){
+  if (!document.getElementById("kalSahneWrap")) return;
+  if (kalThreeDurum === 3) return kalThreeYukHata();
+  kalThreeHazir(()=>{
+    const w = document.getElementById("kalSahneWrap"); if (!w) return;
+    try {
+      KAL3D.yerlestir(w, kalTusTiklandi);
+      const y = document.getElementById("kalYuk"); if (y) y.remove();
+    } catch (err) {
+      kalThreeDurum = 3; kalThreeYukHata();
+    }
+  });
+}
+
+const KAL3D = (function(){
+  const TUS_X = [-2.45,-2.18,-1.91,-1.64,-1.37, 1.37,1.64,1.91,2.18,2.45];
+  const S = {kuruldu:false, renderer:null, scene:null, camera:null, canvas:null, wrap:null, makine:null,
+    caps:[], akis:{sol:null, sag:null}, buhar:{sol:false, sag:false}, parcalar:[],
+    sph:{radius:9.6, theta:0.35, phi:1.18}, hedef:null, ray:null, pt:null, cb:null,
+    surukle:false, lx:0, ly:0, mv:0, olcu:{w:0, h:0}};
+  const X = ()=> window.THREE;
+
+  function fircaTex(){
+    const T = X(); const c = document.createElement("canvas"); c.width = 512; c.height = 512; const g = c.getContext("2d");
+    g.fillStyle = "#c8cdd4"; g.fillRect(0,0,512,512);
+    for (let y=0; y<512; y++){ const v = 185 + Math.floor(Math.random()*45); g.fillStyle = `rgb(${v},${v+2},${v+5})`; g.fillRect(0,y,512,1); }
+    for (let i=0; i<1800; i++){
+      const x = Math.random()*512, y = Math.random()*512, w = 20+Math.random()*110, a = 0.03+Math.random()*0.06;
+      g.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(20,24,30,${a})`; g.fillRect(x,y,w,1);
+    }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(2,2); return t;
+  }
+  function matTex(){
+    const T = X(); const c = document.createElement("canvas"); c.width = 256; c.height = 256; const g = c.getContext("2d");
+    g.fillStyle = "#181a1f"; g.fillRect(0,0,256,256);
+    for (let i=0; i<4500; i++){ const x = Math.random()*256, y = Math.random()*256, s = 18+Math.floor(Math.random()*22); g.fillStyle = `rgb(${s},${s},${s+2})`; g.fillRect(x,y,2,2); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(4,4); return t;
+  }
+
+  function isiklar(){
+    const T = X();
+    S.scene.add(new T.HemisphereLight(0xeef2f7, 0x181a1f, 0.75));
+    const key = new T.DirectionalLight(0xfffaf2, 1.35);
+    key.position.set(6.5, 9.5, 7.5); key.castShadow = true;
+    key.shadow.mapSize.width = 1024; key.shadow.mapSize.height = 1024;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 26; key.shadow.bias = -0.0004;
+    S.scene.add(key);
+    const rim = new T.DirectionalLight(0xcbd5e1, 0.75); rim.position.set(-7.5, 5.5, -5); S.scene.add(rim);
+    const on = new T.PointLight(0xf8fafc, 0.45, 18); on.position.set(0, 2.6, 5.5); S.scene.add(on);
+  }
+  function tezgah(){
+    const T = X();
+    const z = new T.Mesh(new T.BoxGeometry(19, 0.6, 11), new T.MeshStandardMaterial({color:0x1a1d24, roughness:0.55, metalness:0.15}));
+    z.position.y = -0.3; z.receiveShadow = true; S.scene.add(z);
+    const izgara = new T.GridHelper(19, 38, 0x2a2f3a, 0x1e222a); izgara.position.y = 0.002; S.scene.add(izgara);
+  }
+
+  // Makine: 2 grup, 10 tuş, manometre, buhar çubukları, fincanlar (Inox-Pro modelinden uyarlandı)
+  function makineKur(){
+    const T = X(); const m = S.makine = new T.Group(); S.scene.add(m);
+    const ftex = fircaTex(), mtex = matTex();
+    const celik = new T.MeshStandardMaterial({color:0xd4d8de, map:ftex, bumpMap:ftex, bumpScale:0.006, roughness:0.28, metalness:0.88});
+    const parlak = new T.MeshStandardMaterial({color:0xe2e6ec, roughness:0.14, metalness:0.94});
+    const siyah = new T.MeshStandardMaterial({color:0x191b20, map:mtex, bumpMap:mtex, bumpScale:0.005, roughness:0.48, metalness:0.35});
+    const seramik = new T.MeshStandardMaterial({color:0xeaeef3, roughness:0.22, metalness:0.05});
+    const ekle = (geo, mt, x, y, z) => { const me = new T.Mesh(geo, mt); me.position.set(x,y,z); me.castShadow = true; me.receiveShadow = true; m.add(me); return me; };
+
+    [[-2.65,1.3],[2.65,1.3],[-2.65,-1.3],[2.65,-1.3]].forEach(([x,z])=>{
+      ekle(new T.CylinderGeometry(0.21,0.23,0.06,24), siyah, x, 0.03, z);
+      ekle(new T.CylinderGeometry(0.16,0.18,0.26,24), parlak, x, 0.18, z);
+    });
+    ekle(new T.BoxGeometry(5.85,0.34,3.15), siyah, 0, 0.45, -0.05);
+    ekle(new T.BoxGeometry(5.68,0.26,1.12), celik, 0, 0.47, 1.82);
+    for (let x=-2.55; x<=2.56; x+=0.17){ const b = new T.Mesh(new T.BoxGeometry(0.05,0.02,0.88), siyah); b.position.set(x,0.61,1.82); m.add(b); }
+    ekle(new T.BoxGeometry(5.42,2.68,2.78), siyah, 0, 1.94, -0.15);
+    ekle(new T.BoxGeometry(0.22,2.82,3.1), celik, -2.83, 1.94, -0.06);
+    ekle(new T.BoxGeometry(0.22,2.82,3.1), celik, 2.83, 1.94, -0.06);
+    ekle(new T.BoxGeometry(5.92,0.32,3.2), celik, 0, 3.43, -0.06);
+    const isitici = new T.Mesh(new T.BoxGeometry(5.2,0.03,2.4), siyah); isitici.position.set(0,3.6,-0.08); m.add(isitici);
+    [1.38,-1.5].forEach(z=>{ const r = ekle(new T.CylinderGeometry(0.028,0.028,5.5,16), parlak, 0, 3.8, z); r.rotation.z = Math.PI/2; });
+    [[-2.7,1.38],[2.7,1.38],[-2.7,-1.5],[2.7,-1.5]].forEach(([x,z])=> ekle(new T.CylinderGeometry(0.032,0.032,0.24,12), parlak, x, 3.7, z));
+    const panel = ekle(new T.BoxGeometry(5.48,0.56,0.36), siyah, 0, 3.01, 1.38); panel.rotation.x = -0.16;
+    const cizgi = ekle(new T.BoxGeometry(5.5,0.05,0.37), parlak, 0, 2.73, 1.34); cizgi.rotation.x = -0.16;
+
+    const mano = new T.Group(); mano.position.set(0,2.25,1.28); m.add(mano);
+    const kasa = new T.Mesh(new T.CylinderGeometry(0.31,0.33,0.15,32), parlak); kasa.rotation.x = Math.PI/2; mano.add(kasa);
+    const kadran = new T.Mesh(new T.CircleGeometry(0.27,32), new T.MeshBasicMaterial({color:0xf1f5f9})); kadran.position.z = 0.08; mano.add(kadran);
+    const igne = new T.Mesh(new T.BoxGeometry(0.018,0.19,0.01), new T.MeshBasicMaterial({color:0x18181b})); igne.position.set(0.04,0.04,0.086); igne.rotation.z = -0.55; mano.add(igne);
+
+    S.caps = [];
+    TUS_X.forEach((x,i)=>{
+      const g = new T.Group(); g.position.set(x, 3.02, 1.55); g.rotation.x = -0.16; m.add(g);
+      const cerceve = new T.Mesh(new T.CylinderGeometry(0.092,0.098,0.045,24), parlak); cerceve.rotation.x = Math.PI/2; g.add(cerceve);
+      const kapak = new T.MeshStandardMaterial({color:0x22262e, emissive:0x10141a, emissiveIntensity:0.4, roughness:0.32, metalness:0.65});
+      const cap = new T.Mesh(new T.CylinderGeometry(0.072,0.072,0.065,24), kapak);
+      cap.rotation.x = Math.PI/2; cap.position.z = 0.025; cap.userData = {idx:i, z:0.025}; g.add(cap);
+      const halka = new T.Mesh(new T.RingGeometry(0.076,0.085,24), new T.MeshBasicMaterial({color:0xe2e8f0})); halka.position.z = 0.024; g.add(halka);
+      S.caps.push(cap);
+    });
+
+    [-1.92, 1.92].forEach(x=>{
+      const g = new T.Group(); g.position.set(x, 2.34, 1.55); m.add(g);
+      const ust = new T.Mesh(new T.CylinderGeometry(0.38,0.42,0.44,32), parlak); g.add(ust);
+      const yaka = new T.Mesh(new T.CylinderGeometry(0.43,0.43,0.07,32), celik); yaka.position.y = 0.12; g.add(yaka);
+      const sepet = new T.Mesh(new T.CylinderGeometry(0.35,0.31,0.23,32), parlak); sepet.position.y = -0.31; g.add(sepet);
+      const agiz = new T.Mesh(new T.CylinderGeometry(0.055,0.038,0.15,16), parlak); agiz.position.y = -0.46; g.add(agiz);
+      const sap = new T.Group(); sap.position.set(0,-0.31,0.34); sap.rotation.x = 0.14; g.add(sap);
+      const govde = new T.Mesh(new T.CylinderGeometry(0.072,0.092,1.15,20), siyah); govde.rotation.x = Math.PI/2; govde.position.z = 0.55; sap.add(govde);
+      const uc = new T.Mesh(new T.SphereGeometry(0.093,20,16), parlak); uc.position.z = 1.12; sap.add(uc);
+      const f = new T.Group(); f.position.set(x, 0.61, 1.82); m.add(f);
+      const tabak = new T.Mesh(new T.CylinderGeometry(0.36,0.27,0.045,24), seramik); tabak.position.y = 0.022; f.add(tabak);
+      const fincan = new T.Mesh(new T.CylinderGeometry(0.23,0.17,0.33,24), seramik); fincan.position.y = 0.2; f.add(fincan);
+      const bant = new T.Mesh(new T.CylinderGeometry(0.233,0.23,0.03,24), parlak); bant.position.y = 0.35; f.add(bant);
+    });
+
+    [-2.55, 2.55].forEach((x,idx)=>{
+      const vana = new T.Mesh(new T.CylinderGeometry(0.17,0.14,0.2,20), siyah); vana.position.set(x,2.48,1.38); vana.rotation.x = Math.PI/3; m.add(vana);
+      const cubuk = new T.Mesh(new T.CylinderGeometry(0.032,0.028,1.15,16), parlak);
+      cubuk.position.set(x + (idx===0 ? 0.12 : -0.12), 1.85, 1.55); cubuk.rotation.x = 0.15; cubuk.rotation.z = idx===0 ? 0.18 : -0.18; cubuk.castShadow = true; m.add(cubuk);
+      const tutma = new T.Mesh(new T.CylinderGeometry(0.048,0.048,0.24,16), siyah);
+      tutma.position.set(x + (idx===0 ? 0.07 : -0.07), 2.1, 1.51); tutma.rotation.x = 0.15; tutma.rotation.z = idx===0 ? 0.18 : -0.18; m.add(tutma);
+    });
+  }
+
+  function kameraGuncelle(){
+    if (!S.camera) return;
+    const s = S.sph, h = S.hedef;
+    S.camera.position.set(h.x + s.radius*Math.sin(s.phi)*Math.sin(s.theta), h.y + s.radius*Math.cos(s.phi), h.z + s.radius*Math.sin(s.phi)*Math.cos(s.theta));
+    S.camera.lookAt(h);
+  }
+  function boyutla(){
+    if (!S.wrap || !S.renderer) return;
+    const w = S.wrap.clientWidth, h = S.wrap.clientHeight;
+    if (!w || !h) return;
+    S.olcu = {w, h};
+    S.renderer.setSize(w, h);
+    S.camera.aspect = w / h; S.camera.updateProjectionMatrix();
+  }
+  function tikla(x, y){
+    if (!S.cb || !S.canvas) return;
+    const r = S.canvas.getBoundingClientRect();
+    S.pt.x = ((x - r.left) / r.width) * 2 - 1;
+    S.pt.y = -((y - r.top) / r.height) * 2 + 1;
+    S.ray.setFromCamera(S.pt, S.camera);
+    const h = S.ray.intersectObjects(S.caps, false);
+    if (h.length) S.cb(h[0].object.userData.idx);
+  }
+  function olaylar(){
+    const c = S.canvas;
+    c.addEventListener("pointerdown", e=>{ S.surukle = true; S.lx = e.clientX; S.ly = e.clientY; S.mv = 0; });
+    window.addEventListener("pointermove", e=>{
+      if (!S.surukle) return;
+      const dx = e.clientX - S.lx, dy = e.clientY - S.ly;
+      S.mv += Math.abs(dx) + Math.abs(dy);
+      S.sph.theta -= dx * 0.007;
+      S.sph.phi = Math.max(0.25, Math.min(Math.PI/2 - 0.05, S.sph.phi - dy * 0.007));
+      S.lx = e.clientX; S.ly = e.clientY;
+      kameraGuncelle();
+    });
+    window.addEventListener("pointerup", e=>{
+      if (!S.surukle) return;
+      S.surukle = false;
+      if (S.mv < 6) tikla(e.clientX, e.clientY);
+    });
+    c.addEventListener("wheel", e=>{
+      e.preventDefault();
+      S.sph.radius = Math.max(4.5, Math.min(16, S.sph.radius + e.deltaY * 0.008));
+      kameraGuncelle();
+    }, {passive:false});
+  }
+  function buharParcasi(side){
+    if (S.parcalar.length > 120) return;
+    const T = X(); const x = side === "sol" ? -2.7 : 2.7;
+    const mat = new T.MeshBasicMaterial({color:0xf1f5f9, transparent:true, opacity:0.4});
+    const p = new T.Mesh(new T.SphereGeometry(0.075 + Math.random()*0.07, 8, 8), mat);
+    p.position.set(x, 1.3, 1.65);
+    p.userData = {vx:(Math.random()-0.5)*0.025, vy:-0.02 + Math.random()*0.035, vz:0.02 + Math.random()*0.025, omur:1};
+    S.makine.add(p); S.parcalar.push(p);
+  }
+  function dongu(){
+    requestAnimationFrame(dongu);
+    if (!S.canvas || !S.canvas.isConnected || !S.wrap || S.canvas.offsetParent === null) return;
+    if (S.wrap.clientWidth && (S.wrap.clientWidth !== S.olcu.w || S.wrap.clientHeight !== S.olcu.h)) boyutla();
+    ["sol","sag"].forEach(side=>{
+      const a = S.akis[side];
+      if (a && a.mesh){ const s = 0.88 + Math.random()*0.24; a.mesh.scale.x = s; a.mesh.scale.z = s; }
+      if (S.buhar[side] && Math.random() > 0.35) buharParcasi(side);
+    });
+    for (let i = S.parcalar.length-1; i >= 0; i--){
+      const p = S.parcalar[i];
+      p.position.x += p.userData.vx; p.position.y += p.userData.vy; p.position.z += p.userData.vz;
+      p.scale.multiplyScalar(1.028);
+      p.userData.omur -= 0.025;
+      p.material.opacity = Math.max(0, p.userData.omur * 0.4);
+      if (p.userData.omur <= 0){ S.makine.remove(p); p.geometry.dispose(); p.material.dispose(); S.parcalar.splice(i,1); }
+    }
+    S.renderer.render(S.scene, S.camera);
+  }
+  function kur(){
+    const T = X();
+    S.hedef = new T.Vector3(0, 1.85, 0);
+    S.ray = new T.Raycaster(); S.pt = new T.Vector2();
+    S.scene = new T.Scene(); S.scene.background = new T.Color(0x11141a); S.scene.fog = new T.FogExp2(0x11141a, 0.028);
+    S.camera = new T.PerspectiveCamera(44, 1, 0.1, 100);
+    S.renderer = new T.WebGLRenderer({antialias:true, powerPreference:"high-performance"});
+    S.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    S.renderer.shadowMap.enabled = true; S.renderer.shadowMap.type = T.PCFSoftShadowMap;
+    S.renderer.toneMapping = T.ACESFilmicToneMapping; S.renderer.toneMappingExposure = 1.05;
+    S.canvas = S.renderer.domElement; S.canvas.style.touchAction = "none";
+    isiklar(); tezgah(); makineKur(); olaylar(); kameraGuncelle();
+    S.kuruldu = true;
+    requestAnimationFrame(dongu);
+  }
+  function yerlestir(el, cb){
+    if (!S.kuruldu) kur();
+    S.cb = cb; S.wrap = el;
+    el.appendChild(S.canvas);
+    boyutla();
+  }
+  function bas(i){
+    const c = S.caps[i]; if (!c) return;
+    c.position.z = c.userData.z - 0.024; c.material.emissiveIntensity = 1.9;
+    setTimeout(()=>{ c.position.z = c.userData.z; c.material.emissiveIntensity = 0.4; }, 200);
+  }
+  function akisDurdur(side){
+    const a = S.akis[side]; if (!a) return;
+    clearTimeout(a.timer);
+    if (a.mesh && S.makine){ S.makine.remove(a.mesh); a.mesh.geometry.dispose(); a.mesh.material.dispose(); }
+    S.buhar[side] = false; S.akis[side] = null;
+  }
+  function akisBaslat(side, sn, tip){
+    akisDurdur(side);
+    const a = {mesh:null, timer:null, tip:tip};
+    S.akis[side] = a;
+    if (tip === "buhar") S.buhar[side] = true;
+    else if (S.makine){
+      const T = X(); const su = tip === "su";
+      const mat = new T.MeshStandardMaterial({color: su ? 0xbfdcea : 0x36190b, roughness:0.25, metalness:0.05, transparent:su, opacity: su ? 0.75 : 1});
+      a.mesh = new T.Mesh(new T.CylinderGeometry(0.02,0.016,1.02,12), mat);
+      a.mesh.position.set(side === "sol" ? -1.92 : 1.92, 1.32, 1.82);
+      S.makine.add(a.mesh);
+    }
+    if (sn > 0) a.timer = setTimeout(()=>akisDurdur(side), sn * 1000);
+  }
+  function sifirla(){
+    if (!S.camera) return;
+    S.sph = {radius:9.6, theta:0.35, phi:1.18};
+    kameraGuncelle();
+  }
+  return {
+    yerlestir, bas, akisBaslat, akisDurdur, sifirla,
+    akisAktif: side => !!S.akis[side]
+  };
+})();
+
+
+// 3D tam otomatik değirmen (GRIND-AUTO 64D tasarımından uyarlandı)
+const KAL3G = (function(){
+  const S = {kuruldu:false, renderer:null, scene:null, camera:null, canvas:null, wrap:null, grup:null,
+    ekranC:null, ekranX:null, ekranT:null, pile:null, fasulye:null, parcalar:[],
+    aktif:false, tip:"double", secili:"double", sn:0, oran:0, efekt:"donme", ayar:{single:{gr:0, sn:0}, double:{gr:0, sn:0}},
+    sph:{radius:7.4, theta:0.36, phi:1.15}, hedef:null, ray:null, pt:null, cb:null,
+    surukle:false, lx:0, ly:0, mv:0, olcu:{w:0, h:0}, son:0};
+  const X = ()=> window.THREE;
+
+  function fircaTex(){
+    const T = X(); const c = document.createElement("canvas"); c.width = 512; c.height = 512; const g = c.getContext("2d");
+    g.fillStyle = "#c8cdd4"; g.fillRect(0,0,512,512);
+    for (let y=0; y<512; y++){ const v = 186 + Math.floor(Math.random()*44); g.fillStyle = `rgb(${v},${v+2},${v+5})`; g.fillRect(0,y,512,1); }
+    for (let i=0; i<1800; i++){
+      const x = Math.random()*512, y = Math.random()*512, w = 24+Math.random()*110, a = 0.03+Math.random()*0.06;
+      g.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${a})` : `rgba(20,24,30,${a})`; g.fillRect(x,y,w,1);
+    }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(2,2); return t;
+  }
+  function matTex(){
+    const T = X(); const c = document.createElement("canvas"); c.width = 256; c.height = 256; const g = c.getContext("2d");
+    g.fillStyle = "#181a1f"; g.fillRect(0,0,256,256);
+    for (let i=0; i<4000; i++){ const x = Math.random()*256, y = Math.random()*256, s = 18+Math.floor(Math.random()*20); g.fillStyle = `rgb(${s},${s},${s+2})`; g.fillRect(x,y,2,2); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(3,3); return t;
+  }
+
+  function roundRect(c, x, y, w, h, r){
+    c.beginPath(); c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+    c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h); c.lineTo(x+r,y+h);
+    c.quadraticCurveTo(x,y+h,x,y+h-r); c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y); c.closePath();
+  }
+
+  // Dijital ekran: üstte gramaj, altta SINGLE / DOUBLE dokunmatik alanları
+  function ekranCiz(){
+    if (!S.ekranX) return;
+    const c = S.ekranX, w = S.ekranC.width, h = S.ekranC.height;
+    c.fillStyle = "#090b0f"; c.fillRect(0,0,w,h);
+    c.strokeStyle = "#272c36"; c.lineWidth = 6; c.strokeRect(12,12,w-24,h-24);
+    c.font = "bold 20px sans-serif"; c.textAlign = "left"; c.fillStyle = "#94a3b8"; c.fillText("AUTO-DOSE 64MM", 34, 54);
+    c.textAlign = "right"; c.fillStyle = S.aktif ? "#38bdf8" : "#34d399"; c.fillText(S.aktif ? "GRINDING..." : "READY", w-34, 54);
+    const a = S.ayar[S.secili];
+    c.textAlign = "center"; c.fillStyle = "#f8fafc"; c.font = "bold 74px sans-serif";
+    c.fillText(a.gr ? a.gr.toFixed(1) + " g" : "— g", w/2, 152);
+    c.fillStyle = "#94a3b8"; c.font = "600 22px sans-serif";
+    c.fillText("MODE: " + S.secili.toUpperCase() + "  •  " + (a.sn ? a.sn.toFixed(1) + " s" : "süre yok"), w/2, 192);
+    c.fillStyle = "#1e2430"; c.fillRect(48, 220, w-96, 14);
+    const oran = S.aktif ? S.oran : (S.tip === "double" ? 1 : 0.5);
+    c.fillStyle = S.aktif ? "#38bdf8" : "#e2e8f0"; c.fillRect(48, 220, (w-96)*Math.min(1,oran), 14);
+    [["single", 34, "SINGLE", "1 SHOT"], ["double", 270, "DOUBLE", "2 SHOTS"]].forEach(([tip, x, ad, alt])=>{
+      const sec = S.secili === tip;
+      c.fillStyle = sec ? "#f8fafc" : "#151921"; c.strokeStyle = sec ? "#ffffff" : "#334155"; c.lineWidth = 4;
+      roundRect(c, x, 268, 208, 190, 22); c.fill(); c.stroke();
+      c.textAlign = "center";
+      c.fillStyle = sec ? "#090b0f" : "#e2e8f0"; c.font = "bold 30px sans-serif"; c.fillText(ad, x+104, 355);
+      c.font = "600 20px sans-serif"; c.fillStyle = sec ? "#334155" : "#94a3b8";
+      const g = S.ayar[tip].gr; c.fillText(g ? alt + " • " + g + "g" : alt, x+104, 395);
+    });
+    S.ekranT.needsUpdate = true;
+  }
+
+  function isiklar(){
+    const T = X();
+    S.scene.add(new T.HemisphereLight(0xf1f5f9, 0x181a1f, 0.75));
+    const key = new T.DirectionalLight(0xfffaf2, 1.35); key.position.set(5.5, 8.5, 6.5); key.castShadow = true;
+    key.shadow.mapSize.width = 1024; key.shadow.mapSize.height = 1024; key.shadow.camera.near = 1; key.shadow.camera.far = 24; key.shadow.bias = -0.0004;
+    S.scene.add(key);
+    const rim = new T.DirectionalLight(0xcbd5e1, 0.75); rim.position.set(-6.5, 4.5, -4.5); S.scene.add(rim);
+    const on = new T.PointLight(0xf8fafc, 0.45, 14); on.position.set(0, 2.5, 4.5); S.scene.add(on);
+  }
+  function tezgah(){
+    const T = X();
+    const z = new T.Mesh(new T.BoxGeometry(16, 0.5, 10), new T.MeshStandardMaterial({color:0x1a1d24, roughness:0.55, metalness:0.15}));
+    z.position.y = -0.25; z.receiveShadow = true; S.scene.add(z);
+    const izgara = new T.GridHelper(16, 32, 0x2a2f3a, 0x1e222a); izgara.position.y = 0.002; S.scene.add(izgara);
+  }
+
+  function makineKur(){
+    const T = X(); const g = S.grup = new T.Group(); S.scene.add(g);
+    const ftex = fircaTex(), mtex = matTex();
+    const celik = new T.MeshStandardMaterial({color:0xd4d8de, map:ftex, bumpMap:ftex, bumpScale:0.006, roughness:0.28, metalness:0.88});
+    const parlak = new T.MeshStandardMaterial({color:0xe2e6ec, roughness:0.15, metalness:0.94});
+    const siyah = new T.MeshStandardMaterial({color:0x191b20, map:mtex, bumpMap:mtex, bumpScale:0.005, roughness:0.48, metalness:0.35});
+    const koyu = new T.MeshStandardMaterial({color:0x2a2e37, roughness:0.4, metalness:0.8});
+    const ekle = (geo, mt, x, y, z) => { const me = new T.Mesh(geo, mt); me.position.set(x,y,z); me.castShadow = true; me.receiveShadow = true; g.add(me); return me; };
+
+    ekle(new T.BoxGeometry(2.15,0.24,2.55), siyah, 0, 0.12, 0.05);
+    ekle(new T.BoxGeometry(1.88,0.12,0.88), celik, 0, 0.28, 1.02);
+    ekle(new T.BoxGeometry(1.86,2.35,2.05), siyah, 0, 1.4, -0.05);
+    ekle(new T.BoxGeometry(0.11,2.42,2.12), celik, -0.98, 1.4, -0.05);
+    ekle(new T.BoxGeometry(0.11,2.42,2.12), celik, 0.98, 1.4, -0.05);
+    ekle(new T.CylinderGeometry(0.76,0.82,0.22,36), parlak, 0, 2.66, -0.1);
+    ekle(new T.CylinderGeometry(0.68,0.72,0.14,36), siyah, 0, 2.82, -0.1);
+    const bezel = ekle(new T.BoxGeometry(1.48,1.24,0.12), parlak, 0, 2.02, 1.01); bezel.rotation.x = -0.18;
+    const ekranM = new T.Mesh(new T.PlaneGeometry(1.36,1.12), new T.MeshBasicMaterial({map: S.ekranT}));
+    ekranM.position.set(0, 2.02, 1.075); ekranM.rotation.x = -0.18; g.add(ekranM);
+    S.ekranMesh = ekranM;
+    ekle(new T.BoxGeometry(0.46,0.28,0.42), siyah, 0, 1.24, 1.12);
+    ekle(new T.BoxGeometry(0.38,0.08,0.14), parlak, 0, 1.1, 1.28);
+    ekle(new T.BoxGeometry(0.32,0.46,0.24), koyu, 0, 0.72, 1.06);
+    ekle(new T.BoxGeometry(0.56,0.06,0.34), parlak, 0, 0.92, 1.15);
+
+    // Portafiltre
+    const pf = new T.Group(); pf.position.set(0, 0.95, 1.16); g.add(pf);
+    const sepet = new T.Mesh(new T.CylinderGeometry(0.34,0.29,0.22,32), parlak); sepet.position.y = 0.05; pf.add(sepet);
+    S.pile = new T.Mesh(new T.ConeGeometry(0.28,0.09,24), new T.MeshStandardMaterial({color:0x3b2011, roughness:0.85, metalness:0.02}));
+    S.pile.position.y = 0.11; S.pile.scale.set(1, 0.15, 1); pf.add(S.pile);
+    const sap = new T.Mesh(new T.CylinderGeometry(0.068,0.088,1.08,20), siyah); sap.rotation.x = Math.PI/2 - 0.12; sap.position.set(0,0.02,0.82); pf.add(sap);
+    const uc = new T.Mesh(new T.SphereGeometry(0.089,18,14), parlak); uc.position.set(0,-0.04,1.35); pf.add(uc);
+
+    // Hazne ve çekirdekler (donme efektinde döner)
+    const hazne = new T.Group(); hazne.position.set(0, 2.88, -0.1); g.add(hazne);
+    const cam = new T.Mesh(new T.CylinderGeometry(0.92,0.64,1.38,36,1,true), new T.MeshPhysicalMaterial({color:0xd8dee6, transparent:true, opacity:0.34, roughness:0.12, metalness:0.05, side:T.DoubleSide}));
+    cam.position.y = 0.69; hazne.add(cam);
+    const kapak = new T.Mesh(new T.CylinderGeometry(0.94,0.94,0.07,36), siyah); kapak.position.y = 1.4; hazne.add(kapak);
+    const tutacak = new T.Mesh(new T.CylinderGeometry(0.11,0.13,0.1,20), parlak); tutacak.position.y = 1.48; hazne.add(tutacak);
+    S.fasulye = new T.Group(); hazne.add(S.fasulye);
+    const kutle = new T.Mesh(new T.CylinderGeometry(0.8,0.62,0.75,28), new T.MeshStandardMaterial({color:0x3b1f10, roughness:0.72, metalness:0.05}));
+    kutle.position.y = 0.42; S.fasulye.add(kutle);
+    const fGeo = new T.SphereGeometry(0.042,10,8); fGeo.scale(1.25,0.75,0.9);
+    const fMat = new T.MeshStandardMaterial({color:0x4a2715, roughness:0.65});
+    for (let i=0; i<30; i++){
+      const b = new T.Mesh(fGeo, fMat); const a = Math.random()*Math.PI*2, r = Math.random()*0.65;
+      b.position.set(Math.cos(a)*r, 0.78+Math.random()*0.25, Math.sin(a)*r);
+      b.rotation.set(Math.random()*3, Math.random()*3, Math.random()*3);
+      S.fasulye.add(b);
+    }
+  }
+
+  function kameraGuncelle(){
+    if (!S.camera) return;
+    const s = S.sph, h = S.hedef;
+    S.camera.position.set(h.x + s.radius*Math.sin(s.phi)*Math.sin(s.theta), h.y + s.radius*Math.cos(s.phi), h.z + s.radius*Math.sin(s.phi)*Math.cos(s.theta));
+    S.camera.lookAt(h);
+  }
+  function boyutla(){
+    if (!S.wrap || !S.renderer) return;
+    const w = S.wrap.clientWidth, h = S.wrap.clientHeight;
+    if (!w || !h) return;
+    S.olcu = {w, h}; S.renderer.setSize(w, h); S.camera.aspect = w/h; S.camera.updateProjectionMatrix();
+  }
+  function tikla(x, y){
+    if (!S.cb || !S.canvas) return;
+    const r = S.canvas.getBoundingClientRect();
+    S.pt.x = ((x - r.left)/r.width)*2 - 1; S.pt.y = -((y - r.top)/r.height)*2 + 1;
+    S.ray.setFromCamera(S.pt, S.camera);
+    const h = S.ray.intersectObject(S.ekranMesh, false);
+    if (h.length && h[0].uv){
+      const u = h[0].uv.x, v = h[0].uv.y;
+      if (v < 0.52) S.cb(u < 0.5 ? "single" : "double");
+    }
+  }
+  function olaylar(){
+    const c = S.canvas;
+    c.addEventListener("pointerdown", e=>{ S.surukle = true; S.lx = e.clientX; S.ly = e.clientY; S.mv = 0; });
+    window.addEventListener("pointermove", e=>{
+      if (!S.surukle) return;
+      const dx = e.clientX - S.lx, dy = e.clientY - S.ly;
+      S.mv += Math.abs(dx) + Math.abs(dy);
+      S.sph.theta -= dx*0.007;
+      S.sph.phi = Math.max(0.25, Math.min(Math.PI/2 - 0.05, S.sph.phi - dy*0.007));
+      S.lx = e.clientX; S.ly = e.clientY; kameraGuncelle();
+    });
+    window.addEventListener("pointerup", e=>{ if (!S.surukle) return; S.surukle = false; if (S.mv < 6) tikla(e.clientX, e.clientY); });
+    c.addEventListener("wheel", e=>{ e.preventDefault(); S.sph.radius = Math.max(3.8, Math.min(13, S.sph.radius + e.deltaY*0.007)); kameraGuncelle(); }, {passive:false});
+  }
+  function parcacik(){
+    if (S.parcalar.length > 120) return;
+    const T = X();
+    const p = new T.Mesh(new T.SphereGeometry(0.018+Math.random()*0.014, 6, 6), new T.MeshStandardMaterial({color:0x3b2011, roughness:0.9}));
+    p.position.set((Math.random()-0.5)*0.12, 1.08, 1.26 + (Math.random()-0.5)*0.08);
+    p.userData = {vy: -0.03 - Math.random()*0.02, vz: 0.005 + (Math.random()-0.5)*0.01};
+    S.grup.add(p); S.parcalar.push(p);
+  }
+  function dongu(now){
+    requestAnimationFrame(dongu);
+    const dt = S.son ? Math.min(0.05, (now - S.son)/1000) : 0.016; S.son = now;
+    if (S.aktif){
+      S.oran = Math.min(1, S.oran + dt / S.sn);
+      if (S.grup){
+        if (S.efekt === "titre"){ S.grup.position.x = (Math.random()-0.5)*0.012; S.grup.position.z = (Math.random()-0.5)*0.012; }
+        if (S.efekt === "nabiz"){ S.grup.scale.setScalar(1 + 0.01*Math.sin(now/120)); }
+        if (S.efekt === "donme" && S.fasulye) S.fasulye.rotation.y += dt*2.5;
+        if (S.pile) S.pile.scale.y = 0.15 + S.oran * (S.tip === "single" ? 0.65 : 1.15);
+        if (Math.random() > 0.25) parcacik();
+      }
+      ekranCiz();
+      if (S.oran >= 1){ S.aktif = false; S.oran = 0; if (S.grup){ S.grup.position.x = 0; S.grup.position.z = 0; S.grup.scale.setScalar(1); } ekranCiz(); }
+    } else if (S.grup && (S.grup.position.x || S.grup.position.z)){ S.grup.position.x = 0; S.grup.position.z = 0; }
+    if (!S.canvas || !S.canvas.isConnected || !S.wrap || S.canvas.offsetParent === null) return;
+    if (S.wrap.clientWidth && (S.wrap.clientWidth !== S.olcu.w || S.wrap.clientHeight !== S.olcu.h)) boyutla();
+    for (let i = S.parcalar.length-1; i >= 0; i--){
+      const p = S.parcalar[i];
+      p.position.y += p.userData.vy; p.position.z += p.userData.vz; p.userData.vy -= 0.0022;
+      if (p.position.y <= 0.96){ S.grup.remove(p); p.geometry.dispose(); p.material.dispose(); S.parcalar.splice(i,1); }
+    }
+    S.renderer.render(S.scene, S.camera);
+  }
+  function kur(){
+    const T = X();
+    S.hedef = new T.Vector3(0, 1.95, 0);
+    S.ray = new T.Raycaster(); S.pt = new T.Vector2();
+    S.ekranC = document.createElement("canvas"); S.ekranC.width = 512; S.ekranC.height = 512;
+    S.ekranX = S.ekranC.getContext("2d");
+    S.ekranT = new T.CanvasTexture(S.ekranC);
+    S.scene = new T.Scene(); S.scene.background = new T.Color(0x11141a); S.scene.fog = new T.FogExp2(0x11141a, 0.032);
+    S.camera = new T.PerspectiveCamera(42, 1, 0.1, 100);
+    S.renderer = new T.WebGLRenderer({antialias:true, powerPreference:"high-performance"});
+    S.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    S.renderer.shadowMap.enabled = true; S.renderer.shadowMap.type = T.PCFSoftShadowMap;
+    S.renderer.toneMapping = T.ACESFilmicToneMapping; S.renderer.toneMappingExposure = 1.05;
+    S.canvas = S.renderer.domElement; S.canvas.style.touchAction = "none";
+    isiklar(); tezgah(); makineKur(); olaylar(); kameraGuncelle(); ekranCiz();
+    S.kuruldu = true;
+    requestAnimationFrame(dongu);
+  }
+  function yerlestir(el, cb){
+    if (!S.kuruldu) kur();
+    S.cb = cb; S.wrap = el; el.appendChild(S.canvas);
+    S.olcu = {w:0, h:0}; boyutla();
+  }
+  return {
+    yerlestir,
+    ogut(tip, sn){ if (S.aktif) return; S.tip = tip; S.sn = sn; S.oran = 0; S.aktif = true; ekranCiz(); },
+    durdur(){ S.aktif = false; S.oran = 0; ekranCiz(); },
+    aktif: ()=> S.aktif,
+    secim(t){ S.secili = t; ekranCiz(); },
+    ayarla(a){ S.ayar = a; ekranCiz(); },
+    efektAyarla(e){ S.efekt = e; if (S.grup){ S.grup.position.x = 0; S.grup.position.z = 0; S.grup.scale.setScalar(1); } },
+    sifirla(){ if (!S.camera) return; S.sph = {radius:7.4, theta:0.36, phi:1.15}; kameraGuncelle(); }
+  };
+})();
+
+document.getElementById("kalIcerik").addEventListener("input", kalAyarDegisti);
+document.getElementById("kalIcerik").addEventListener("change", kalAyarDegisti);
+document.querySelectorAll("[data-kmod]").forEach(b=>b.addEventListener("click", ()=>{
+  kalOlcIptal(); kalMod = b.dataset.kmod; kalSecTus = null; kalRender();
+}));
+document.getElementById("kalListe").addEventListener("click", e=>{
+  const b = e.target.closest("[data-kpick]"); if (!b) return;
+  kalOlcIptal(); kalSecTus = null;
+  kalSecId[kalMod] = b.dataset.kpick; kalRender();
+});
+document.getElementById("kalEkle").onclick = ()=>{
+  const ad = document.getElementById("kalYeniAd").value.trim();
+  if (!ad) return toast("Bir ad yaz");
+  const p = kalYeni(ad);
+  kalListe().push(p); kalSecId[kalMod] = p.id; kalSecTus = null;
+  document.getElementById("kalYeniAd").value = "";
+  kaydet(); kalRender();
+};
+document.getElementById("kalIcerik").addEventListener("click", e=>{
+  const ok = e.target.closest("[data-yukari],[data-asagi]");
+  if (ok) return ok.dataset.yukari !== undefined ? kalSira(+ok.dataset.yukari, -1) : kalSira(+ok.dataset.asagi, 1);
+  const chip = e.target.closest("[data-tus]"); if (chip) return kalTusTiklandi(+chip.dataset.tus);
+  const dozsec = e.target.closest("[data-dozsec]"); if (dozsec) return kalDozSec(dozsec.dataset.dozsec);
+  const doz = e.target.closest("[data-doz]"); if (doz) return kalDozBaslat(doz.dataset.doz);
+  const id = e.target.id;
+  if (id === "kalTusKaydet") return kalTusKaydetOku();
+  if (id === "kalOlcBtn") return kalOlc ? kalOlcDur() : kalOlcBas();
+  if (id === "kalKamera") return kalMod === "espresso" ? KAL3D.sifirla() : KAL3G.sifirla();
+  if (id === "kalKaydet"){ kalTopla(); toast("Kaydedildi"); kalRender(); return; }
+  if (id === "kalSil"){
+    const p = kalSec(); if (!p) return;
+    if (!confirm(p.ad + " silinsin mi?")) return;
+    kalOlcIptal();
+    db.kalibrasyon[kalMod] = kalListe().filter(x=>x.id!==p.id);
+    kalSecId[kalMod] = null; kalSecTus = null; kaydet(); kalRender();
+  }
+});
 
 // ---- Yazı Tura ----
 function yaziTuraAc(){

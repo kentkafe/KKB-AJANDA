@@ -2078,8 +2078,9 @@ function showTab(name){
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on", x.dataset.tab===name));
   document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
   document.getElementById("tab-"+name).classList.remove("hidden");
-  renderAll();
-  if (name === "kalibrasyon") kalRender();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  clearTimeout(showTab.z);
+  showTab.z = setTimeout(()=>{ renderAll(); if (name === "kalibrasyon") kalRender(); }, 160);
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
@@ -2130,13 +2131,15 @@ function otoYaz(){
   document.getElementById("depoOto").textContent = metin(otoDurum.depo);
 }
 async function otomatikCek(sessiz){
+  const sessizce = (fn, metin)=>{ window.cekimSuruyor = true; try { return fn(metin, true); } finally { window.cekimSuruyor = false; } };
   let ist = false, gir = false, skt = false, jim = false, dep = false;
-  try { ist = istasyonYukle(await istasyonMetniGetir(), true); } catch(e){ ist = false; }
-  try { gir = girisYukle(await sheetCek(SHEET_GIRIS), true); } catch(e){ gir = false; }
-  try { skt = sktYukle(await sheetCek(SHEET_SKT), true); } catch(e){ skt = false; }
-  try { jim = jimboYukle(await sheetCek(SHEET_JIMBO), true); } catch(e){ jim = false; }
-  try { dep = depoYukle(await sheetCek(SHEET_DEPO), true); } catch(e){ dep = false; }
+  try { ist = sessizce(istasyonYukle, await istasyonMetniGetir()); } catch(e){ ist = false; }
+  try { gir = sessizce(girisYukle, await sheetCek(SHEET_GIRIS)); } catch(e){ gir = false; }
+  try { skt = sessizce(sktYukle, await sheetCek(SHEET_SKT)); } catch(e){ skt = false; }
+  try { jim = sessizce(jimboYukle, await sheetCek(SHEET_JIMBO)); } catch(e){ jim = false; }
+  try { dep = sessizce(depoYukle, await sheetCek(SHEET_DEPO)); } catch(e){ dep = false; }
   otoDurum.ist = ist; otoDurum.gir = gir; otoDurum.skt = skt; otoDurum.jimbo = jim; otoDurum.depo = dep; otoDurum.zaman = new Date();
+  renderAll();
   otoYaz();
   if (!sessiz) toast((ist ? "İstasyon ✓" : "İstasyon ✗") + " · " + (gir ? "Vardiya ✓" : "Vardiya ✗") + " · " + (skt ? "Teşhir ✓" : "Teşhir ✗"));
 }
@@ -2618,7 +2621,7 @@ function vardiyaRender(){
   const bt = db.giris.rows.filter(r=>iso(new Date(r.t))===tg && up(r.taksi)==="EVET").sort((a,b)=>a.t-b.t);
   document.getElementById("taksiBugun").innerHTML = bt.length
     ? bt.map(r=>`<div class="row"><span>${esc(r.ad)}</span><span class="tag grn">${saatMs(r.t)}</span></div>`).join("")
-    : '<div class="muted">Bugün taksi kullanan yok.</div>';
+    : '<div class="muted">Seçili günde taksi kullanan yok.</div>';
   const aylar = new Set([bug.slice(0,7), aySec]);
   programGunleri().forEach(g=>aylar.add(g.tarih.slice(0,7)));
   db.giris.rows.forEach(r=>aylar.add(iso(new Date(r.t)).slice(0,7)));
@@ -2795,33 +2798,27 @@ document.addEventListener("click", e=>{
 if (TEMA_MQ){ if (TEMA_MQ.addEventListener) TEMA_MQ.addEventListener("change", temaUygula); else if (TEMA_MQ.addListener) TEMA_MQ.addListener(temaUygula); }
 temaUygula();
 document.getElementById("menuAc").onclick = ()=>document.getElementById("menu").classList.remove("hidden");
-// ---- Sayfa boyutu (sağ alt) ----
-function zoomOku(){ try { const v = Number(localStorage.getItem("kkb-zoom")); return (v >= 10 && v <= 200) ? v : 100; } catch(e){ return 100; } }
-function zoomUygula(z){
-  z = Math.max(10, Math.min(200, Math.round(z)));
-  document.documentElement.style.zoom = String(z/100);
-  document.documentElement.classList.toggle("zoomKucuk", z < 100);
-  const f = document.getElementById("zoomFab");
-  if (f){
-    f.style.zoom = String(100/z);
-    f.querySelector("#zoomYuzde").textContent = "%" + z;
-    f.querySelectorAll("[data-zoom]").forEach(b=>b.classList.toggle("on", Number(b.dataset.zoom) === z));
-  }
-  try { localStorage.setItem("kkb-zoom", String(z)); } catch(e){}
+// ---- Yazı ve içerik boyutu (menü + iki parmak) ----
+const BOYUT_MIN = 80, BOYUT_MAX = 150;
+function boyutOku(){ try { const v = Number(localStorage.getItem("kkb-boyut")); return (v >= BOYUT_MIN && v <= BOYUT_MAX) ? v : 100; } catch(e){ return 100; } }
+function boyutUygula(v){
+  v = Math.max(BOYUT_MIN, Math.min(BOYUT_MAX, Math.round(v/5)*5));
+  document.querySelector("main").style.zoom = String(v/100);
+  document.querySelectorAll(".boyutYazi").forEach(e=>e.textContent = "%" + v);
+  try { localStorage.setItem("kkb-boyut", String(v)); } catch(e){}
 }
-(function zoomKur(){
-  const zf = document.createElement("div");
-  zf.id = "zoomFab";
-  zf.innerHTML = '<button id="zoomAc" class="zoomDugme" aria-label="Sayfa boyutu">🔍 <span id="zoomYuzde"></span></button>' +
-    '<div id="zoomPanel" class="zoomGizli"><div class="zoomSatir"><button class="ghost" data-zoomadim="-5">−</button><b>Sayfa boyutu</b><button class="ghost" data-zoomadim="5">+</button></div>' +
-    '<div class="chips" style="gap:6px">' + [25,50,75,100].map(v=>`<button class="ghost" data-zoom="${v}">%${v}</button>`).join("") + '</div></div>';
-  document.documentElement.appendChild(zf);
-  document.addEventListener("click", e=>{
-    if (e.target.closest("#zoomAc")) return document.getElementById("zoomPanel").classList.toggle("zoomGizli");
-    const z = e.target.closest("[data-zoom]"); if (z) return zoomUygula(Number(z.dataset.zoom));
-    const a = e.target.closest("[data-zoomadim]"); if (a) return zoomUygula(zoomOku() + Number(a.dataset.zoomadim));
-  });
-  zoomUygula(zoomOku());
+(function boyutKur(){
+  const kutu = document.createElement("div"); kutu.className = "menuBolum";
+  kutu.innerHTML = '<div class="menuBaslik">Yazı boyutu <span class="boyutYazi"></span></div><div class="menuNot">Ekranda iki parmakla da büyütüp küçültebilirsiniz.</div><button class="ghost" data-boyut="-10">A −</button><button class="ghost" data-boyut="0">Normal</button><button class="ghost" data-boyut="10">A +</button>';
+  document.querySelector(".menuKutu").prepend(kutu);
+  kutu.addEventListener("click", e=>{ const b = e.target.closest("[data-boyut]"); if (b){ const n = Number(b.dataset.boyut); boyutUygula(n ? boyutOku()+n : 100); } });
+  let bas = 0, ilk = 100;
+  const ara = t=>Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  document.addEventListener("touchstart", e=>{ if (e.touches.length === 2 && !e.target.closest(".kalSahneWrap")){ bas = ara(e.touches); ilk = boyutOku(); } }, {passive:true});
+  document.addEventListener("touchmove", e=>{ if (bas && e.touches.length === 2){ e.preventDefault(); boyutUygula(ilk * ara(e.touches)/bas); } }, {passive:false});
+  document.addEventListener("touchend", e=>{ if (e.touches.length < 2) bas = 0; });
+  document.addEventListener("gesturestart", e=>e.preventDefault());
+  boyutUygula(boyutOku());
 })();
 
 function carkAc(){
@@ -3989,6 +3986,7 @@ document.addEventListener("click", e=>{
   depoVurgu = t;
   document.getElementById("depoAy").value = r.tarih.slice(0,7);
   showTab("depo");
+  depoTabloRender(); tabloKur();
   const el = document.querySelector(`[data-dt="${t}"]`);
   if (el){ const d = el.closest("details"); if (d) d.open = true; el.scrollIntoView({block:"center"}); }
 });
@@ -4056,7 +4054,7 @@ document.getElementById("depoYukle").onclick = ()=>{
 };
 
 // ---- Başlat ----
-function renderAll(){ bugunRender(); programRender(); girisRender(); istasyonRender(); toptanRender(); bakimRender(); notRender(); vardiyaRender(); jimboRender(); jimboTabloRender(); cihazRender(); depoRender(); depoTabloRender(); tabloKur(); yedekHatirlatRender(); istArsivRender(); kapanisRender(); maliyetRender(); }
+function renderAll(){ if (window.cekimSuruyor) return; bugunRender(); programRender(); girisRender(); istasyonRender(); toptanRender(); bakimRender(); notRender(); vardiyaRender(); jimboRender(); jimboTabloRender(); cihazRender(); depoRender(); depoTabloRender(); tabloKur(); yedekHatirlatRender(); istArsivRender(); kapanisRender(); maliyetRender(); }
 renderAll();
 havaCek();
 alarmKontrol();
@@ -4114,6 +4112,24 @@ details summary{padding:10px 0;color:var(--g)}
 .ustBar nav button.on,:root[data-theme="dark"] .ustBar nav button.on{background:var(--dugme);color:var(--dyazi)}
 .ustBar nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .tumuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Telefonda tablolar kart olarak */
+html{-webkit-text-size-adjust:100%}
+html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
+button,.btn,nav,header h1{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.gorunumBtn{margin:0 0 10px;width:100%}
+table.kart,table.kart tbody,table.kart tr,table.kart td{display:block;width:100%}
+table.kart{background:transparent}
+table.kart tr:first-child{display:none}
+table.kart tr{border:1px solid var(--cizgi);border-left:4px solid var(--altin);border-radius:14px;margin:0 0 12px;padding:4px 12px;background:var(--w)}
+table.kart td{display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0;padding:10px 0;border:0;border-bottom:1px solid var(--cizgi);text-align:right;white-space:normal;position:static;font-size:16px}
+table.kart td:last-child{border-bottom:0}
+table.kart td::before{content:attr(data-l);text-align:left;font-size:14px;opacity:.7;flex:0 0 38%}
+table.kart td:first-child{justify-content:flex-start;text-align:left;font-size:18px;font-weight:700}
+table.kart td:first-child::before{content:none}
+table.kart td:empty{display:none}
+table.kart td input:not([type=checkbox]){flex:1;min-width:0;text-align:right}
+table.kart td.off,table.kart td.mor{padding-left:8px;padding-right:8px;border-radius:8px}
 </style>
 <script>
 (function(){
@@ -4250,34 +4266,28 @@ details summary{padding:10px 0;color:var(--g)}
   document.querySelector('meta[name="viewport"]').content = "width=device-width, initial-scale=1, viewport-fit=cover";
   const tc = document.createElement("meta"); tc.name = "theme-color"; tc.content = "#0b221a"; document.head.appendChild(tc);
 
-  // Sayfa küçültülse de alt tuşlar tam boy kalsın; boyut ayarı menüye taşındı
-  const eskiZoom = zoomUygula;
-  zoomUygula = function(z){ eskiZoom(z); nav.style.zoom = String(100/zoomOku()); };
-  zoomUygula(zoomOku());
-  const zb = document.createElement("div"); zb.className = "menuBolum";
-  zb.innerHTML = '<div class="menuBaslik">Sayfa boyutu</div><button class="ghost" data-zoom="75">%75</button><button class="ghost" data-zoom="90">%90</button><button class="ghost" data-zoom="100">%100</button><button class="ghost" data-zoom="115">%115</button>';
-  document.querySelector(".menuKutu").appendChild(zb);
-
   // ---- Kenardan kaydırarak sayfa geçişi ----
   const ana = document.querySelector("main");
-  const KENAR = 36;
+  const KENAR = 30;
   let k = null, gecis = false;
-  const koy = (x, sure)=>{ ana.style.transition = sure ? "transform .2s ease-out" : "none"; ana.style.transform = x === null ? "" : `translateX(${x}px)`; };
+  const koy = (x, sure)=>{ ana.style.transition = sure ? "transform .12s ease-out" : "none"; ana.style.transform = x === null ? "" : `translateX(${x}px)`; };
   document.addEventListener("touchstart", e=>{
     k = null;
-    const p = e.touches[0], W = window.innerWidth;
-    if (gecis || e.touches.length !== 1 || (p.clientX > KENAR && p.clientX < W - KENAR)) return;
-    if (e.target.closest(".modal, .menuPanel, nav, .kalSahneWrap")) return;
+    if (gecis || e.touches.length !== 1) return;
+    if (e.target.closest(".modal, .menuPanel, nav, header, .kalSahneWrap, input, select, textarea")) return;
+    const p = e.touches[0], kenarda = p.clientX <= KENAR || p.clientX >= window.innerWidth - KENAR;
+    const kayan = e.target.closest(".scroll, .chips");
+    if (!kenarda && kayan && kayan.scrollWidth > kayan.clientWidth + 4) return;
     const acik = document.querySelector("main section:not(.hidden)");
-    k = {x:p.clientX, y:p.clientY, sol:p.clientX <= KENAR, dx:0, yatay:false, t:Date.now(), i:hepsi.findIndex(h=>"tab-"+h.id === acik.id)};
+    k = {x:p.clientX, y:p.clientY, dx:0, yatay:false, t:Date.now(), i:hepsi.findIndex(h=>"tab-"+h.id === acik.id)};
   }, {passive:true});
   document.addEventListener("touchmove", e=>{
     if (!k) return;
     const p = e.touches[0], dx = p.clientX - k.x, dy = p.clientY - k.y;
     if (!k.yatay){
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ k = null; return; }
-      if (Math.abs(dx) < 10) return;
-      k.yatay = true;
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy)*1.5) return;
+      k.yatay = true; k.sol = dx > 0;
     }
     e.preventDefault();
     k.dx = dx;
@@ -4289,8 +4299,8 @@ details summary{padding:10px 0;color:var(--g)}
     if (!k) return;
     const {dx, i, sol, gider, yatay, t} = k; k = null;
     if (!yatay) return;
-    const hizli = Math.abs(dx) > 40 && Date.now() - t < 250;
-    if (iptal || !gider || (Math.abs(dx) < window.innerWidth * .28 && !hizli)){ koy(0, true); setTimeout(()=>koy(null), 220); return; }
+    const hizli = Math.abs(dx) > 35 && Date.now() - t < 320;
+    if (iptal || !gider || (Math.abs(dx) < window.innerWidth * .22 && !hizli)){ koy(0, true); setTimeout(()=>koy(null), 130); return; }
     gecis = true;
     const W = window.innerWidth, yon = sol ? 1 : -1;
     koy(yon * W, true);
@@ -4299,12 +4309,42 @@ details summary{padding:10px 0;color:var(--g)}
       koy(-yon * W);
       void ana.offsetWidth;
       koy(0, true);
-      setTimeout(()=>{ koy(null); gecis = false; }, 220);
-    }, 200);
+      setTimeout(()=>{ koy(null); gecis = false; }, 130);
+    }, 90);
   };
   document.addEventListener("touchend", ()=>bitir(false));
   document.addEventListener("touchcancel", ()=>bitir(true));
   document.documentElement.style.overflowX = "clip";
+})();
+</script>
+<script>
+(function(){
+  const oku = ()=>{ try { return localStorage.getItem("kkb-gorunum") || "kart"; } catch(e){ return "kart"; } };
+  let mod = oku();
+  const dar = window.matchMedia("(max-width:700px)");
+  function kartla(){
+    document.querySelectorAll("main table").forEach(t=>{
+      const bas = t.rows[0] ? [...t.rows[0].cells].map(c=>c.textContent.replace(/[▲▼]/g,"").trim()) : [];
+      const uygun = t.rows.length > 1 && bas.length > 2;
+      if (uygun) [...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>{ if (c.dataset.l !== bas[i]) c.dataset.l = bas[i] || ""; }));
+      t.classList.toggle("kart", uygun && dar.matches && mod === "kart");
+      const kap = t.closest(".scroll"); if (!kap) return;
+      let d = kap.previousElementSibling;
+      if (!d || !d.classList.contains("gorunumBtn")){
+        d = document.createElement("button"); d.className = "ghost gorunumBtn"; kap.before(d);
+        d.onclick = ()=>{ mod = mod === "kart" ? "tablo" : "kart"; try { localStorage.setItem("kkb-gorunum", mod); } catch(e){} kartla(); };
+      }
+      const yazi = mod === "kart" ? "Tablo olarak göster" : "Kart olarak göster";
+      if (d.textContent !== yazi) d.textContent = yazi;
+      const gizle = !uygun || !dar.matches;
+      if (d.hidden !== gizle) d.hidden = gizle;
+    });
+  }
+  let bekle = 0;
+  new MutationObserver(()=>{ if (!bekle) bekle = requestAnimationFrame(()=>{ bekle = 0; kartla(); }); }).observe(document.querySelector("main"), {childList:true, subtree:true});
+  dar.addEventListener?.("change", kartla);
+  [["apple-mobile-web-app-capable","yes"],["apple-mobile-web-app-title","KKB Ajanda"]].forEach(([n,c])=>{ const m = document.createElement("meta"); m.name = n; m.content = c; document.head.appendChild(m); });
+  kartla();
 })();
 </script>
 <!-- ===== KKB İYİLEŞTİRME SON ===== -->

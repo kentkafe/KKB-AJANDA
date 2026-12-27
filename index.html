@@ -4068,5 +4068,171 @@ otoYaz();
 otomatikCek(true);
 setInterval(()=>otomatikCek(true), 900000);
 </script>
+  <!-- ===== KKB İYİLEŞTİRME BAŞLANGIÇ ===== -->
+<style>
+  :root { --g:#0f3d2a; --g2:#175c3d; --gl:#f3f4ef; --w:#fff; --t:#17211c; --altin:#b8964a; }
+  body { font-size:16px; line-height:1.45; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+  header { background:#0f3d2a; border-bottom:2px solid var(--altin); box-shadow:none; padding-top:calc(12px + env(safe-area-inset-top)); }
+  header h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:22px; color:#ecd9a4; }
+  main { padding:12px; }
+  .card { border:1px solid rgba(23,92,61,.14); border-radius:16px; box-shadow:none; padding:16px; }
+  h2, .card h2 { font-family:Georgia,"Times New Roman",serif; font-size:18px; text-transform:none; text-align:left; letter-spacing:0; }
+  .grp, th, .notGrup { text-transform:none; font-size:13px; }
+  th { background:#0f3d2a; color:#fff; padding:10px 8px; }
+  td { padding:9px 8px; font-size:14px; }
+  td:first-child, th:first-child { position:sticky; left:0; z-index:1; }
+  td:first-child { background:var(--w); }
+  td.off:first-child { background:#f8dcd9; }
+  .muted { font-size:14px; }
+  .row { padding:11px 0; }
+  button, .btn { min-height:44px; border-radius:12px; font-size:15px; }
+  .kalOk { min-height:36px; }
+  input, select, textarea { font-size:16px !important; }
+  details summary { padding:10px 0; }
+  details.kapali > summary { text-transform:none; text-align:left; font-family:Georgia,serif; font-size:18px; }
+  .modal { z-index:80; }
+  #toast { z-index:90; bottom:calc(90px + env(safe-area-inset-bottom)); }
+  #zoomFab { bottom:calc(84px + env(safe-area-inset-bottom)); opacity:.85; }
+  .ustBar nav { position:fixed; top:auto; bottom:0; left:0; right:0; display:flex; overflow:visible; background:var(--w); border-top:1px solid rgba(184,150,74,.5); border-bottom:none; padding:4px 4px calc(4px + env(safe-area-inset-bottom)); }
+  .ustBar nav button { display:none; flex:1; padding:6px 2px; font-size:12px; text-transform:none; border:none; border-radius:12px; background:none; color:var(--g); }
+  .ustBar nav button[data-tab="bugun"], .ustBar nav button[data-tab="program"], .ustBar nav button[data-tab="istasyon"], .ustBar nav button[data-tab="giris"], .ustBar nav #tumuBtn { display:block; }
+  .ustBar nav button.on { background:#175c3d; color:#fff; }
+  .tumuGrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  :root[data-theme="dark"] { --g:#fff; }
+  :root[data-theme="dark"] th { background:#1f7a4a; color:#fff; }
+  :root[data-theme="dark"] .ustBar nav { background:#133a27; }
+  :root[data-theme="dark"] td.off:first-child { background:#5b2420; }
+</style>
+<script>
+(function(){
+  // ---- Alt menü ----
+  const nav = document.querySelector("nav");
+  const kisa = {bugun:"Ana sayfa", program:"Program", istasyon:"Mola", giris:"Vardiya"};
+  const hepsi = [...nav.querySelectorAll("button[data-tab]")].map(b=>({id:b.dataset.tab, ad:b.textContent}));
+  nav.querySelectorAll("button[data-tab]").forEach(b=>{ if (kisa[b.dataset.tab]) b.textContent = kisa[b.dataset.tab]; });
+  const tumu = document.createElement("button");
+  tumu.id = "tumuBtn"; tumu.textContent = "Tümü"; nav.appendChild(tumu);
+  tumu.onclick = ()=>{
+    openModal("Bölümler", '<div class="tumuGrid">' + hepsi.map(h=>`<button class="ghost" data-bolum="${h.id}">${esc(h.ad)}</button>`).join("") + "</div>", null, "Tamam");
+  };
+  const eskiShow = showTab;
+  showTab = function(ad){ eskiShow(ad); tumu.classList.toggle("on", !kisa[ad]); window.scrollTo(0,0); };
+  document.addEventListener("click", e=>{
+    const b = e.target.closest("[data-bolum]"); if (b){ closeModal(); showTab(b.dataset.bolum); }
+  });
+
+  // ---- Gün değişince yenile ----
+  const acilisGunu = iso(new Date());
+  const gunKontrol = ()=>{
+    const yaziyor = /INPUT|TEXTAREA/.test((document.activeElement||{}).tagName);
+    if (!document.hidden && !yaziyor && !progKirli && iso(new Date()) !== acilisGunu) location.reload();
+  };
+  document.addEventListener("visibilitychange", gunKontrol);
+  setInterval(gunKontrol, 60000);
+
+  // ---- Kaydedilmemiş program silinmesin ----
+  let progKirli = false;
+  const eskiProg = programRender;
+  programRender = function(){ if (!progKirli) eskiProg(); };
+  document.addEventListener("input", e=>{ if (e.target.closest("#progTable")) progKirli = true; });
+  document.addEventListener("click", e=>{
+    if (e.target.id === "addStaff" && progKirli){
+      const h = db.haftalar[db.secili];
+      if (h) document.querySelectorAll("#progTable input").forEach(i=>{ (h.program[h.personel[+i.dataset.pi]] ||= [])[+i.dataset.g] = i.value.trim(); });
+    }
+    if (["progSave","addStaff","haftaSil"].includes(e.target.id)) progKirli = false;
+  }, true);
+  document.addEventListener("change", e=>{ if (["haftaSec","pdfInput","yedekYukle"].includes(e.target.id)) progKirli = false; }, true);
+
+  // ---- Filtreler yenilemede bozulmasın ----
+  const eskiBugun = bugunRender, eskiIst = istasyonRender;
+  bugunRender = function(){ eskiBugun(); tabloKur(); };
+  istasyonRender = function(){ eskiIst(); tabloKur(); };
+  document.addEventListener("change", ()=>setTimeout(tabloKur, 0));
+
+  // ---- "Çalışılan" aslında planlanan saat ----
+  const eskiOzet = ozetTabloRender;
+  ozetTabloRender = function(){
+    eskiOzet();
+    document.querySelectorAll("#ayTablo th").forEach(th=>{ th.textContent = th.textContent.replace("Çalışılan (sa)","Planlanan (sa)"); });
+  };
+
+  // ---- Çok satırlı hücreler ----
+  const duzle = t=>{
+    if (t.includes("\t")) return t;
+    let q = false, s = "";
+    for (const c of t){ if (c === '"') q = !q; s += q && (c === "\n" || c === "\r") ? " " : c; }
+    return s;
+  };
+  const g1 = girisYukle, j1 = jimboYukle, s1 = sktYukle;
+  girisYukle = (t, s)=>g1(duzle(t), s);
+  jimboYukle = (t, s)=>j1(duzle(t), s);
+  sktYukle = (t, s)=>s1(duzle(t), s);
+
+  // ---- Aynı adlı personel karışmasın ----
+  eslesPersonel = function(ad){
+    const k = aktifHaftaKey(), adlar = k ? db.haftalar[k].personel : [];
+    const tam = adlar.find(n=>up(n) === up(ad) || (up(ad).includes(" ") && sameName(n, ad)));
+    if (tam) return tam;
+    const ilk = up(ad).split(/\s+/)[0];
+    const uyan = adlar.filter(n=>up(n).split(" ")[0] === (ALIAS[ilk] || ilk) || up(n).split(" ")[0] === ilk);
+    return uyan.length === 1 ? uyan[0] : ad;
+  };
+
+  // ---- Tek depo girişi herkesi "Geldi" yapmasın ----
+  const eskiGelen = gelenDurumlari;
+  gelenDurumlari = function(){
+    const liste = eskiGelen(), bug = iso(new Date());
+    const girisler = ((db.depo && db.depo.rows) || []).filter(r=>r.tarih === bug && r.tur === "GİRİŞ");
+    const gec = new Date().getHours()*60 + new Date().getMinutes() >= SIPARIS_KONTROL_DK;
+    return liste.map(x=>{
+      if (x.elle || !girisler.length) return x;
+      const adGeciyor = girisler.some(r=>up(r.icerik).includes(up(x.t.ad)));
+      return {...x, durum: adGeciyor || liste.length === 1 ? "geldi" : "bekleniyor"};
+    });
+  };
+
+  // ---- Bakım tarihleri ----
+  addMonths = function(s, n){
+    const [y,m,d] = s.split("-").map(Number);
+    const son = new Date(y, m-1+Number(n)+1, 0).getDate();
+    return iso(new Date(y, m-1+Number(n), Math.min(d, son)));
+  };
+  bakimDurum = function(b){
+    const sonraki = new Date(addMonths(b.sonTarih, b.periyot) + "T00:00:00");
+    sonraki.setDate(sonraki.getDate() + (b.ertele || 0));
+    const n = new Date(), gun = Math.round((sonraki - new Date(n.getFullYear(), n.getMonth(), n.getDate()))/86400000);
+    const etiket = gun < 0 ? "Gecikti ("+(-gun)+" gün)" : gun === 0 ? "Bugün" : gun+" gün kaldı";
+    return {sonraki, gun, etiket, sinif: gun < 0 ? "red" : gun <= 30 ? "yel" : "grn"};
+  };
+  const eskiErtele = erteleAc, eskiYapildi = yapildi, eskiDuzelt = duzeltAc;
+  erteleAc = function(kind, id){
+    if (kind !== "bakim") return eskiErtele(kind, id);
+    const x = bul(kind, id); if (!x) return;
+    openModal("Sonraki bakımı ertele", '<select class="field" data-f="gun"><option value="7">1 hafta</option><option value="30">1 ay</option><option value="90">3 ay</option></select>',
+      v=>{ x.ertele = (x.ertele || 0) + Number(v.gun); kaydet(); renderAll(); toast("Ertelendi"); });
+  };
+  yapildi = function(kind, id){ const x = bul(kind, id); if (x && kind === "bakim") x.ertele = 0; eskiYapildi(kind, id); };
+  duzeltAc = function(kind, id){
+    eskiDuzelt(kind, id);
+    const x = bul(kind, id), kayit = modalSave;
+    if (x && kind === "bakim") modalSave = v=>{ x.ertele = 0; kayit(v); };
+  };
+
+  // ---- Eski yedekte Kalibrasyon çökmesin ----
+  kalListe = function(){ db.kalibrasyon ||= {espresso:[], degirmen:[]}; return db.kalibrasyon[kalMod]; };
+
+  // ---- Kayıt başarısızsa haber ver ----
+  const eskiKaydet = kaydet;
+  kaydet = function(){
+    eskiKaydet();
+    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch(e){ toast("Kaydedilemedi: telefon hafızası dolu olabilir. Yedek alın."); }
+  };
+
+  renderAll();
+})();
+</script>
+<!-- ===== KKB İYİLEŞTİRME SON ===== -->
 </body>
 </html>

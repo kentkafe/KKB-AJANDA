@@ -4068,40 +4068,52 @@ otoYaz();
 otomatikCek(true);
 setInterval(()=>otomatikCek(true), 900000);
 </script>
-  <!-- ===== KKB İYİLEŞTİRME BAŞLANGIÇ ===== -->
+ <!-- ===== KKB İYİLEŞTİRME BAŞLANGIÇ ===== -->
 <style>
-  :root { --g:#0f3d2a; --g2:#175c3d; --gl:#f3f4ef; --w:#fff; --t:#17211c; --altin:#b8964a; }
-  body { font-size:16px; line-height:1.45; padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
-  header { background:#0f3d2a; border-bottom:2px solid var(--altin); box-shadow:none; padding-top:calc(12px + env(safe-area-inset-top)); }
-  header h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:22px; color:#ecd9a4; }
-  main { padding:12px; }
-  .card { border:1px solid rgba(23,92,61,.14); border-radius:16px; box-shadow:none; padding:16px; }
-  h2, .card h2 { font-family:Georgia,"Times New Roman",serif; font-size:18px; text-transform:none; text-align:left; letter-spacing:0; }
-  .grp, th, .notGrup { text-transform:none; font-size:13px; }
-  th { background:#0f3d2a; color:#fff; padding:10px 8px; }
-  td { padding:9px 8px; font-size:14px; }
-  td:first-child, th:first-child { position:sticky; left:0; z-index:1; }
-  td:first-child { background:var(--w); }
-  td.off:first-child { background:#f8dcd9; }
-  .muted { font-size:14px; }
-  .row { padding:11px 0; }
-  button, .btn { min-height:44px; border-radius:12px; font-size:15px; }
-  .kalOk { min-height:36px; }
-  input, select, textarea { font-size:16px !important; }
-  details summary { padding:10px 0; }
-  details.kapali > summary { text-transform:none; text-align:left; font-family:Georgia,serif; font-size:18px; }
-  .modal { z-index:80; }
-  #toast { z-index:90; bottom:calc(90px + env(safe-area-inset-bottom)); }
-  #zoomFab { bottom:calc(84px + env(safe-area-inset-bottom)); opacity:.85; }
-  .ustBar nav { position:fixed; top:auto; bottom:0; left:0; right:0; display:flex; overflow:visible; background:var(--w); border-top:1px solid rgba(184,150,74,.5); border-bottom:none; padding:4px 4px calc(4px + env(safe-area-inset-bottom)); }
-  .ustBar nav button { display:none; flex:1; padding:6px 2px; font-size:12px; text-transform:none; border:none; border-radius:12px; background:none; color:var(--g); }
-  .ustBar nav button[data-tab="bugun"], .ustBar nav button[data-tab="program"], .ustBar nav button[data-tab="istasyon"], .ustBar nav button[data-tab="giris"], .ustBar nav #tumuBtn { display:block; }
-  .ustBar nav button.on { background:#175c3d; color:#fff; }
-  .tumuGrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  :root[data-theme="dark"] { --g:#fff; }
-  :root[data-theme="dark"] th { background:#1f7a4a; color:#fff; }
-  :root[data-theme="dark"] .ustBar nav { background:#133a27; }
-  :root[data-theme="dark"] td.off:first-child { background:#5b2420; }
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap");
+:root{--g:#0e2a20;--g2:#163d2e;--gl:#f6f4ee;--w:#fffefb;--t:#1a211d;--altin:#c2a15a;--cizgi:rgba(14,42,32,.12);--dugme:#163d2e;--dyazi:#f7efd9;--baslik:"Cormorant Garamond",Georgia,serif}
+:root[data-theme="dark"]{--g:#e6cf93;--g2:#c2a15a;--gl:#08130f;--w:#11221b;--t:#f1ecdf;--cizgi:rgba(194,161,90,.22);--dugme:#c9a963;--dyazi:#14150f}
+body,:root[data-theme="dark"] body{background:var(--gl);color:var(--t);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+button,.btn,input,select,textarea{font-family:inherit}
+header{background:#0b221a;border-bottom:1px solid var(--altin);box-shadow:none;padding-top:calc(12px + env(safe-area-inset-top))}
+header h1{font-family:var(--baslik);font-weight:700;font-size:28px;letter-spacing:4px;color:#e6cf93;text-shadow:none}
+header .sub{color:#cfc6a8}
+main{padding:14px}
+main section:not(.hidden){animation:none}
+.card{background:var(--w);border:1px solid var(--cizgi);border-radius:18px;box-shadow:none;padding:18px 16px}
+h2,.card h2,details.kapali>summary,.gunbaslik{font-family:var(--baslik);font-weight:700;font-size:23px;text-transform:none;text-align:left;letter-spacing:.2px;color:var(--g)}
+.grp,th,.notGrup{text-transform:none;font-size:13px;letter-spacing:0}
+th,:root[data-theme="dark"] th{background:#163d2e;color:#f7efd9;padding:10px 8px;border-color:var(--cizgi)}
+td{padding:10px 8px;font-size:14px;border-color:var(--cizgi)}
+table{background:var(--w)}
+td:first-child,th:first-child{position:sticky;left:0;z-index:1}
+td:first-child{background:var(--w)}
+td.off:first-child{background:#f8dcd9}
+:root[data-theme="dark"] td.off:first-child{background:#5b2420}
+.muted{font-size:14px}
+.row{padding:12px 0;border-color:var(--cizgi)}
+button,.btn,body button.ghost.on,.kalChip.on,.kalModSec button.on,#kalListe button.on{min-height:46px;border-radius:12px;font-size:15px;font-weight:600;background:var(--dugme);color:var(--dyazi);border-color:var(--dugme)}
+body button.ghost,body .btn.ghost{background:transparent;color:var(--g);border:1px solid var(--altin)}
+body button.ghost.on,body .kalChip.on,body .kalModSec button.on,body #kalListe button.on{background:var(--dugme);color:var(--dyazi)}
+.kalOk{min-height:38px}
+header .menuBtn,header button.search-btn{background:transparent;color:#e6cf93;border:1px solid rgba(230,207,147,.5)}
+input,select,textarea{font-size:16px!important;min-height:46px;border-radius:12px!important}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#0b1a14;color:var(--t);border-color:var(--cizgi)}
+input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--g2)}
+.search input{border:none}
+.menuKutu,:root[data-theme="dark"] .menuKutu,.box{background:var(--w);color:var(--t)}
+.menuKutu{padding-bottom:110px}
+details summary{padding:10px 0;color:var(--g)}
+.modal{z-index:80}
+#toast{z-index:90;bottom:calc(120px + env(safe-area-inset-bottom))}
+#zoomFab{display:none}
+.ustBar{background:transparent}
+.ustBar nav,:root[data-theme="dark"] .ustBar nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:flex;gap:2px;overflow:visible;background:var(--w);border:none;border-top:1px solid var(--altin);border-radius:22px 22px 0 0;padding:8px 8px max(30px,calc(env(safe-area-inset-bottom) + 6px));box-shadow:0 -8px 24px rgba(0,0,0,.14)}
+.ustBar nav button,:root[data-theme="dark"] .ustBar nav button{display:none;flex:1;min-width:0;min-height:62px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;font-size:12px;text-transform:none;border:none;border-radius:16px;background:none;color:var(--t);touch-action:manipulation}
+.ustBar nav button[data-tab="bugun"],.ustBar nav button[data-tab="program"],.ustBar nav button[data-tab="istasyon"],.ustBar nav button[data-tab="giris"],.ustBar nav #tumuBtn{display:flex}
+.ustBar nav button.on,:root[data-theme="dark"] .ustBar nav button.on{background:var(--dugme);color:var(--dyazi)}
+.ustBar nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.tumuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 <script>
 (function(){
@@ -4109,9 +4121,11 @@ setInterval(()=>otomatikCek(true), 900000);
   const nav = document.querySelector("nav");
   const kisa = {bugun:"Ana sayfa", program:"Program", istasyon:"Mola", giris:"Vardiya"};
   const hepsi = [...nav.querySelectorAll("button[data-tab]")].map(b=>({id:b.dataset.tab, ad:b.textContent}));
-  nav.querySelectorAll("button[data-tab]").forEach(b=>{ if (kisa[b.dataset.tab]) b.textContent = kisa[b.dataset.tab]; });
+  const ikon = d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+  const yol = {bugun:"M3 11l9-8 9 8M5 10v10h14V10", program:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", istasyon:"M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h1a3 3 0 010 6h-1", giris:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l4 2"};
+  nav.querySelectorAll("button[data-tab]").forEach(b=>{ const k = b.dataset.tab; if (kisa[k]) b.innerHTML = ikon(yol[k]) + kisa[k]; });
   const tumu = document.createElement("button");
-  tumu.id = "tumuBtn"; tumu.textContent = "Tümü"; nav.appendChild(tumu);
+  tumu.id = "tumuBtn"; tumu.innerHTML = ikon("M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z") + "Tümü"; nav.appendChild(tumu);
   tumu.onclick = ()=>{
     openModal("Bölümler", '<div class="tumuGrid">' + hepsi.map(h=>`<button class="ghost" data-bolum="${h.id}">${esc(h.ad)}</button>`).join("") + "</div>", null, "Tamam");
   };
@@ -4231,6 +4245,66 @@ setInterval(()=>otomatikCek(true), 900000);
   };
 
   renderAll();
+
+  // ---- iPhone güvenli alan ve durum çubuğu ----
+  document.querySelector('meta[name="viewport"]').content = "width=device-width, initial-scale=1, viewport-fit=cover";
+  const tc = document.createElement("meta"); tc.name = "theme-color"; tc.content = "#0b221a"; document.head.appendChild(tc);
+
+  // Sayfa küçültülse de alt tuşlar tam boy kalsın; boyut ayarı menüye taşındı
+  const eskiZoom = zoomUygula;
+  zoomUygula = function(z){ eskiZoom(z); nav.style.zoom = String(100/zoomOku()); };
+  zoomUygula(zoomOku());
+  const zb = document.createElement("div"); zb.className = "menuBolum";
+  zb.innerHTML = '<div class="menuBaslik">Sayfa boyutu</div><button class="ghost" data-zoom="75">%75</button><button class="ghost" data-zoom="90">%90</button><button class="ghost" data-zoom="100">%100</button><button class="ghost" data-zoom="115">%115</button>';
+  document.querySelector(".menuKutu").appendChild(zb);
+
+  // ---- Kenardan kaydırarak sayfa geçişi ----
+  const ana = document.querySelector("main");
+  const KENAR = 36;
+  let k = null, gecis = false;
+  const koy = (x, sure)=>{ ana.style.transition = sure ? "transform .2s ease-out" : "none"; ana.style.transform = x === null ? "" : `translateX(${x}px)`; };
+  document.addEventListener("touchstart", e=>{
+    k = null;
+    const p = e.touches[0], W = window.innerWidth;
+    if (gecis || e.touches.length !== 1 || (p.clientX > KENAR && p.clientX < W - KENAR)) return;
+    if (e.target.closest(".modal, .menuPanel, nav, .kalSahneWrap")) return;
+    const acik = document.querySelector("main section:not(.hidden)");
+    k = {x:p.clientX, y:p.clientY, sol:p.clientX <= KENAR, dx:0, yatay:false, t:Date.now(), i:hepsi.findIndex(h=>"tab-"+h.id === acik.id)};
+  }, {passive:true});
+  document.addEventListener("touchmove", e=>{
+    if (!k) return;
+    const p = e.touches[0], dx = p.clientX - k.x, dy = p.clientY - k.y;
+    if (!k.yatay){
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ k = null; return; }
+      if (Math.abs(dx) < 10) return;
+      k.yatay = true;
+    }
+    e.preventDefault();
+    k.dx = dx;
+    const var_ = k.sol ? dx > 0 && k.i > 0 : dx < 0 && k.i < hepsi.length - 1;
+    k.gider = var_;
+    koy(var_ ? dx : dx * .2);
+  }, {passive:false});
+  const bitir = iptal=>{
+    if (!k) return;
+    const {dx, i, sol, gider, yatay, t} = k; k = null;
+    if (!yatay) return;
+    const hizli = Math.abs(dx) > 40 && Date.now() - t < 250;
+    if (iptal || !gider || (Math.abs(dx) < window.innerWidth * .28 && !hizli)){ koy(0, true); setTimeout(()=>koy(null), 220); return; }
+    gecis = true;
+    const W = window.innerWidth, yon = sol ? 1 : -1;
+    koy(yon * W, true);
+    setTimeout(()=>{
+      showTab(hepsi[i - yon].id);
+      koy(-yon * W);
+      void ana.offsetWidth;
+      koy(0, true);
+      setTimeout(()=>{ koy(null); gecis = false; }, 220);
+    }, 200);
+  };
+  document.addEventListener("touchend", ()=>bitir(false));
+  document.addEventListener("touchcancel", ()=>bitir(true));
+  document.documentElement.style.overflowX = "clip";
 })();
 </script>
 <!-- ===== KKB İYİLEŞTİRME SON ===== -->
